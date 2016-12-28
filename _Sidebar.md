@@ -1,3 +1,3 @@
-+Introduction
-+Initialization
+Introduction
+Initialization
 
