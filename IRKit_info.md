@@ -27,8 +27,8 @@ AsyncTask<?,?,?> webGetTypeList(
 | member | type | description
 | --- | --- | ---
 | `typeId` | string | unique id for identifying this type
-| `locationName` | string | language (location) code
-| `name` | string | localized name of this type
+| `locationName` | string | localized name of this type
+| `name` | string | English name of this type
 
 #####example
 ```
@@ -85,8 +85,8 @@ AsyncTask<?,?,?> webGetBrandList(
 | member | type | description
 | --- | --- | ---
 | `brandId` | string | unique id for identifying this brand
-| `locationName` | string | language (location) code
-| `name` | string | localized name of this brand
+| `locationName` | string | localized name of this brand
+| `name` | string | English name of this brand
 
 #####example
 ```
@@ -338,6 +338,23 @@ AsyncTask<?,?,?> webVSearch(
 | `typeItem` | `TypeItem` | type item of the matched remote
 | `brandItem` | `BrandItemEx` | brand item of the matched remote
 | `keyItem` | `KeyItem` | key item of the matched key of the matched remote
+
+where `BrandItemEx` has the following public members:
+
+| member | type | description
+| --- | --- | ---
+| `typeId` | string | type id
+| `brandId` | string | unique id for identifying this brand
+| `locationName` | string | localized name of this brand
+| `name` | string | English name of this brand
+
+where `KeyItem` has the following public members:
+
+| member | type | description
+| --- | --- | ---
+| `keyId` | string | key id
+| `locationName` | string | localized name of this key
+| `name` | string | English name of this key
     
 #####example
 ```
