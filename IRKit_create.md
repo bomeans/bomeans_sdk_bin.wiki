@@ -30,6 +30,12 @@ AsyncTask<?,?,?> createRemote(
 
 #####remark
 + The returned AsyncTask can be used to cancel the dowloading.
++ The created remote implements [BIRRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/BIRRemote) interface.
+
+#####availability
+| <sub>TV-like</sub> | <sub>TV-like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
+|:---:|:---:|:---:|:---:
+| V | V (Simplified-keys) | V | V (Simplified-keys)
 
 #####example
 ```
@@ -76,6 +82,12 @@ AsyncTask<?,?,?> createBigCombineRemote(
 
 #####remark
 + The returned AsyncTask can be used to cancel the dowloading.
++ The created remote implements [BIRRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/BIRRemote) interface.
+
+#####availability
+| <sub>TV-like</sub> | <sub>TV-like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
+|:---:|:---:|:---:|:---:
+| | V |  | 
 
 #####example
 ```
@@ -122,6 +134,12 @@ AsyncTask<?,?,?> createSmartPicker(
 
 #####remark
 + The returned AsyncTask can be used to cancel the dowloading.
++ The created remote implements [BIRTVPicker](https://github.com/bomeans/bomeans_sdk_bin/wiki/BIRTVPicker) interface.
+
+#####availability
+| <sub>TV-like</sub> | <sub>TV-like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
+|:---:|:---:|:---:|:---:
+| V | |  | 
 
 #####example
 ```
