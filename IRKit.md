@@ -85,9 +85,9 @@ AsyncTask<?,?,?> webGetTypeList(
 
 | member | type | description
 | --- | --- | ---
-| typeId | string | unique id for identifying this type
-| locationName | string | language (location) code
-| name | string | localized name of this type
+| `typeId` | string | unique id for identifying this type
+| `locationName` | string | language (location) code
+| `name` | string | localized name of this type
 
 #####example
 ```
@@ -143,9 +143,9 @@ AsyncTask<?,?,?> webGetBrandList(
 
 | member | type | description
 | --- | --- | ---
-| brandId | string | unique id for identifying this brand
-| locationName | string | language (location) code
-| name | string | localized name of this brand
+| `brandId` | string | unique id for identifying this brand
+| `locationName` | string | language (location) code
+| `name` | string | localized name of this brand
 
 #####example
 ```
@@ -242,10 +242,10 @@ AsyncTask<?,?,?> webGetRemoteModelList(
 
 | member | type | description
 | --- | --- | ---
-| model | string | The id for each individual remote entry in the database. This id is not necessary the model name of the remote controller itself nor the target appliamce model name.
-| machineModel | string | target appliance model names, separated by comma (,) <br><br>(Note: the list may be appear to be empty or incompleted. This field is for only reference and not recommended for using as the main function for picking the remote controller.)
-| country | string | country (location) code such as "cn", "tw", "en", etc.
-| releaseTime | string | date this remote been added to the database.
+| `model` | string | The id for each individual remote entry in the database. This id is not necessary the model name of the remote controller itself nor the target appliamce model name.
+| `machineModel` | string | target appliance model names, separated by comma (,) <br><br>(Note: the list may be appear to be empty or incompleted. This field is for only reference and not recommended for using as the main function for picking the remote controller.)
+| `country` | string | country (location) code such as "cn", "tw", "en", etc.
+| `releaseTime` | string | date this remote been added to the database.
 
 
 #####example
@@ -272,4 +272,110 @@ AsyncTask<?, ?, ?> task = IRKit.webGetRemoteModelList(typeId, brandId, new IWebA
 });
 ```
 
+##webGetKeyName
+`
+AsyncTask<?,?,?> webGetKeyName(
+	String typeId, 
+	String language, 
+	Boolean newData, 
+	IWebAPIallBack userIf)
+`
+
+#####description
++ get the key(button) list of the specified type
+
+#####input
++ `typeId`: type id which can be retrieved from `webGetTypeList`
++ `language`: language code such as "tw", "cn", "en", etc.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `userIf`: callback thats will be invoked when download is completed. The `KeyName[]` will be returned if succeeded. 
+
+#####output
++ AsyncTask if succeeded, or null if failed. 
+
+#####remark
++ The returned AsyncTask can be used to cancel the dowloading.
++ `KeyName ` has the following members:
+
+| member | type | description
+| --- | --- | ---
+| `type` | string | type id
+| `keyId` | string | key id for identofying each key(button)
+| `name` | string | localized name of the key
+
+#####example
+```
+AsyncTask<?, ?, ?> task = IRKit.webGetKeyName(typeId, locationCode, getNew, new IWebAPICallBack() {
+
+	@Override
+	public void onPreExecute() {}
+
+	@Override
+	public void onPostExecute(Object arrayObj, int error) {
+		if (null != callback) {
+			if (error == ConstValue.BIRNoError) {
+				KeyName[] keyNameArray = (KeyName[]) arrayObj;
+			} else {
+				// error handling
+			}
+		}
+	}
+
+	@Override
+	public void onProgressUpdate(Integer... progress) {}
+
+});
+```
+
+##webVSearch
+`
+AsyncTask<?,?,?> webVSearch(
+	String voiceCommand,
+	String language, 
+	IWebAPICallBack userIf)
+`
+
+#####description
++ search the remote by giving a search string containing the information such as type name, brand name, and/or key name.
+
+#####input
++ `voiceCommand`: type id which can be retrieved from `webGetTypeList`
++ `language`: language code such as "tw", "cn", "en", etc.
++ `userIf`: callback thats will be invoked when download is completed. The `VoiceSearchResultItem ` will be returned if succeeded. 
+
+#####output
++ AsyncTask if succeeded, or null if failed. 
+
+#####remark
++ The returned AsyncTask can be used to cancel the dowloading.
++ `VoiceSearchResultItem` has the following members:
+
+| member | type | description
+| --- | --- | ---
+| `typeItem` | `TypeItem` | type item of the matched remote
+| `brandItem` | `BrandItemEx` | brand item of the matched remote
+| `keyItem` | `KeyItem` | key item of the matched key of the matched remote
+    
+#####example
+```
+AsyncTask<?, ?, ?> task = IRKit.webVSearch(searchString, locationCode, new IWebAPICallBack() {
+
+	@Override
+	public void onPreExecute() {}
+
+	@Override
+	public void onPostExecute(Object arrayObj, int error) {
+		if (error == ConstValue.BIRNoError) {
+
+			VoiceSearchResultItem result = (VoiceSearchResultItem) arrayObj;
+		} else {
+			// error handling
+		}
+	}
+
+	@Override
+	public void onProgressUpdate(Integer... progress) {}
+
+});
+```
 
