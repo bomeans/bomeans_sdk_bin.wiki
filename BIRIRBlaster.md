@@ -8,6 +8,7 @@ The main functions of this interface are:
 * Receiving IR data or commands sent from the SDK core engine that need to be pass through to the IR Blaster hardware interface.
 * Passing the received data from the IR Blaster hardware to the SDK core engine.
 
+Once the class instance is created, you must call [IRKit.setIRHW](IRKit_initialization#setirhw) to assign it to the SDK.
 
 ##sendData 
 ```

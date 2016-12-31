@@ -50,7 +50,7 @@ void setIRHW(
 + Assign a user-defined class instance which processing all the in/out traffic between the SDK and the underlying IR blaster hardware.
 
 #####input
-+ ```yourHW```: user-defined class instance which implements the BIRIRBlaster interface
++ ```yourHW```: user-defined class instance which implements the [BIRIRBlaster](BIRIRBlaster) interface
 
 #####output
 + n/a
