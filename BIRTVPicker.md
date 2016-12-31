@@ -1,7 +1,7 @@
 #BIRTVPicker (interface)
 This interface is for the manipulating the remote picking process by using presenting test buttons for user to try and get the feedback from the user according to the target appliance's reaction. 
 
-This picker inatnce is created by calling [IRKit.createSmartPicker](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_create#createsmartpicker).
+This picker inatnce is created by calling [IRKit.createSmartPicker](IRKit_create#createsmartpicker).
 
 ##begin 
 `String begin()`
