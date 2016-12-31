@@ -1,0 +1,148 @@
+
+#Create Remote Controller
+
+##createRemote
+```
+AsyncTask<?,?,?> createRemote(
+	String typeId,
+	String brandId,
+	String modelId, 
+	boolean newData, 
+	IRemoteCreateCallBack userIf)
+``` 
+
+#####description
++ create a remote controller.
+
+#####input
++ `typeId`: type id which can be retrieved from webGetTypeList
++ `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
++ `modelId`: model id, or the remote id, which can be retrieved from `webGetModelList`. If null is passing, a universal remote controller will be created. (see note)
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `userIf`: callback thats will be invoked when download is completed. The `BIRRemote` will be returned if succeeded.
+
+#####note
+
++ A universal remote controller is a pseudo remote which is the combination of several popular remotes of a specific brand. To compare with a general single remote controller, several IR signals which corresponding to the underlying remotes are sent back to back when a button of the universal remote is activated.
+
+#####output
++ AsyncTask if succeeded, or null if failed. 
+
+#####remark
++ The returned AsyncTask can be used to cancel the dowloading.
+
+#####example
+```
+AsyncTask<?, ?, ?> task = IRKit.createRemote(typeId, brandId, remoteId, getNew, new IRemoteCreateCallBack() {
+
+	@Override
+	public void onCreateResult(Object remote, int result) {
+		if (result == ConstValue.BIRNoError) {
+			BIRRemote birRemote = (BIRRemote) remote;
+		} else {
+			// error handling
+		}
+	}
+
+	@Override
+	public void onPreCreate() {}
+
+	@Override
+	public void onProgressUpdate(Integer... progress) {}
+
+});
+```
+
+##createBigCombineRemote
+```
+AsyncTask<?,?,?> createBigCombineRemote(
+	String typeId,
+	String brandId, 
+	boolean newData, 
+	IRemoteCreateCallBack userIf)
+``` 
+
+#####description
++ create a universal remote controller with all keys contained in the underlying remotes are exposed for controlling.
+
+#####input
++ `typeId`: type id which can be retrieved from webGetTypeList
++ `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `userIf`: callback thats will be invoked when download is completed. The `BIRRemote` will be returned if succeeded.
+
+#####output
++ AsyncTask if succeeded, or null if failed. 
+
+#####remark
++ The returned AsyncTask can be used to cancel the dowloading.
+
+#####example
+```
+AsyncTask<?, ?, ?> task = IRKit.createBigCombineRemote(typeId, brandId, getNew, new IRemoteCreateCallBack() {
+
+	@Override
+	public void onCreateResult(Object remote, int result) {
+		if (result == ConstValue.BIRNoError) {
+			BIRRemote birRemote = (BIRRemote) remote;
+		} else {
+			// error handling
+		}
+	}
+
+	@Override
+	public void onPreCreate() {}
+
+	@Override
+	public void onProgressUpdate(Integer... progress) {}
+
+});
+```
+
+##createSmartPicker
+```
+AsyncTask<?,?,?> createSmartPicker(
+	String typeId,
+	String brandId,
+	boolean newData, 
+	IRemoteCreateCallBack userIf)
+``` 
+
+#####description
++ create a smart picker instance for manipulating the interactive remote picking process.
+
+#####input
++ `typeId`: type id which can be retrieved from webGetTypeList
++ `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `userIf`: callback thats will be invoked when download is completed. The `BIRTVPicker` will be returned if succeeded.
+
+#####output
++ AsyncTask if succeeded, or null if failed. 
+
+#####remark
++ The returned AsyncTask can be used to cancel the dowloading.
+
+#####example
+```
+AsyncTask<?, ?, ?> task = IRKit.createSmartPicker(typeId, brandId, getNew, new IRemoteCreateCallBack() {
+
+	@Override
+	public void onCreateResult(Object remote, int result) {
+		if (result == ConstValue.BIRNoError) {
+			BIRTVPicker tvSmartPicker = (BIRTVPicker) remote;
+		} else {
+			// error handling
+		}
+	}
+
+	@Override
+	public void onPreCreate() {}
+
+	@Override
+	public void onProgressUpdate(Integer... progress) {}
+
+});
+```
+
+

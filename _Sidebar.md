@@ -6,7 +6,7 @@
 
 ###[[Initialization|IRKit_initialization]]
 * [setup](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_initialization#setup)
-* [setUseChineseServer](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_initialization#setUsechineseserver)
+* [setUseChineseServer](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_initialization#setusechineseserver)
 * [setIRHW](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_initialization#setirhw)
 
 ###[[Basic Information|IRKit_info]]
@@ -15,6 +15,13 @@
 * [webGetTopBrandList](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_info#webgettopbrandlist)
 * [webGetRemoteModelList](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_info#webgetremotemodellist)
 * [webGetKeyName](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_info#webgetkeyname)
+* [webGetSmartPickerKeysByType](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_info#webgetsmartpickerkeysbytype)
 * [webVSearch](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_info#webvsearch)
+
+###[[Create Remote|IRKit_create]]
+* [createRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_create#createremote)
+* [createBigCombineRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_create#createbigcombineremote)
+* [createSmartPicker](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_create#createsmartpicker)
+
 
 

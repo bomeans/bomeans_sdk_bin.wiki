@@ -268,6 +268,48 @@ AsyncTask<?, ?, ?> task = IRKit.webGetKeyName(typeId, locationCode, getNew, new 
 });
 ```
 
+##webGetSmartPickerKeysByType
+`
+AsyncTask<?,?,?> webGetSmartPickerKeysByType(
+	String typeId,
+	boolean getNew,
+	IWebAPICallBack userIf)
+`
+
+#####description
++ get the key(button) list of the specified type
+
+#####input
++ `typeId`: type id which can be retrieved from `webGetTypeList`
++ `getNew`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `userIf`: callback thats will be invoked when download is completed. The `string[]` will be returned if succeeded. 
+
+#####output
++ AsyncTask if succeeded, or null if failed. 
+
+#####remark
++ The returned AsyncTask can be used to cancel the dowloading.
+
+#####example
+```
+AsyncTask<?, ?, ?> task = IRKit.webGetSmartPickerKeysByType(typeId, getNew, new IWebAPICallBack() {
+    @Override
+    public void onPreExecute() {}
+
+    @Override
+    public void onPostExecute(Object keyList, int result) {
+        if (result == ConstValue.BIRNoError) {
+            String[] _keyList = (String[]) keyList;
+        } else {
+            // error handling
+        }
+    }
+
+    @Override
+    public void onProgressUpdate(Integer... integers) {}
+});
+```
+
 ##webVSearch
 `
 AsyncTask<?,?,?> webVSearch(
