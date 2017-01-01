@@ -1,7 +1,6 @@
-##IRKit APIs
-
 ###[[Introduction|Home]]
 
+##IRKit APIs (Android)
 ###[[Initialization|IRKit_initialization]]
 * [setup](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_initialization#setup)
 * [setUseChineseServer](https://github.com/bomeans/bomeans_sdk_bin/wiki/IRKit_initialization#setusechineseserver)
