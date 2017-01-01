@@ -79,7 +79,9 @@ start sending IR data continuously (must call `endTrasmitIR` to stop the data se
 + 0(`ConstValue.BIROK`) if succeeded, or error code if failed
 
 #####availability
-* non-AC type remote only
+| <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
+|:---:|:---:|:---:|:---:
+|V|||
 
 ##endTransmitIR
 ```
@@ -98,7 +100,7 @@ stop sending IR data.
 #####availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|V|V||
+|V|||
 
 
 ##getModuleName
