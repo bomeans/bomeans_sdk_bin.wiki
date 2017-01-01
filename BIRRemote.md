@@ -14,7 +14,9 @@ get all supported keys in this remote.
 * string array contains all the key ids.
 
 #####availability
-* all types of remotes
+| <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
+|:---:|:---:|:---:|:---:
+|V|V|V|V
 
 
 ##transmitIR
