@@ -20,7 +20,7 @@
 
 #####example
 ```
-BomeansIRKit *bomeansIrKit= [[BomeansIRKitalloc]initWithKey:@”yourKey”];
+BomeansIRKit *bomeansIrKit= [[BomeansIRKitalloc]initWithKey:@”your_api_key”];
 ```
 
 
