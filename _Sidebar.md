@@ -36,6 +36,6 @@
 * [webVSearch](BomeansIRKit_info#webvsearch)
 
 ###[[Create Remote|BomeansIRKit_create]]
-* [createRemote](BomeansIRKit_create#createremotetype)
+* [createRemoteType](BomeansIRKit_create#createremotetype)
 * [createBigCombineRemote](BomeansIRKit_create#createbigcombineremote)
 * [createSmartPicker](BomeansIRKit_create#createsmartpicker)
