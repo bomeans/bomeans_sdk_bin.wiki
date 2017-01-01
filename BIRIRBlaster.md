@@ -1,5 +1,5 @@
 #BIRIRBlaster (interface)
-This interface acts is for bridging the data sending to or coming from the IR Blaster hardware.
+This interface acts as for bridging the data sending to or coming from the IR Blaster hardware.
 
 For the users that have their own hardware implementations, a class implements `BIRIRBlaster` interface should be provided to the SDK.
 
