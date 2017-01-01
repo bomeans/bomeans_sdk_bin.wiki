@@ -32,10 +32,10 @@
 * [webGetTopBrandList](https://github.com/bomeans/bomeans_sdk_bin/wiki/BomeansIRKit_info#webgettopbrandlist)
 * [webGetRemoteModelList](https://github.com/bomeans/bomeans_sdk_bin/wiki/BomeansIRKit_info#webgetremotemodellist)
 * [webGetKeyName](https://github.com/bomeans/bomeans_sdk_bin/wiki/BomeansIRKit_info#webgetkeyname)
-* [webGetSmartPickerKeysByType](https://github.com/bomeans/bomeans_sdk_bin/wiki/BomeansIRKit_info#webgetsmartpickerkeysbytype)
+* [webGetSmartPickerKeysByType](https://github.com/bomeans/bomeans_sdk_bin/wiki/BomeansIRKit_info#webgetsmartpickerkeylist)
 * [webVSearch](https://github.com/bomeans/bomeans_sdk_bin/wiki/BomeansIRKit_info#webvsearch)
 
 ###[[Create Remote|BomeansIRKit_create]]
-* [createRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/BomeansIRKit_create#createremote)
+* [createRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/BomeansIRKit_create#createremotetype)
 * [createBigCombineRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/BomeansIRKit_create#createbigcombineremote)
 * [createSmartPicker](https://github.com/bomeans/bomeans_sdk_bin/wiki/BomeansIRKit_create#createsmartpicker)
