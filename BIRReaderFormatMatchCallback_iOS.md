@@ -2,7 +2,7 @@
 #BIRReaderFormatMatchCallback (protocol)
 
 ##onFormatMatchSucceeded
-```
+```objective-c
 -(void) onFormatMatchSucceeded : 
 	(BIRReaderMatchResult*) formatMatchResult
 ```
@@ -28,7 +28,7 @@
 
 
 ##onFormatMatchFailed
-```
+```objective-c
 -(void) onFormatMatchFailed : (int) errorCode
 ```
 
@@ -42,12 +42,10 @@
 + n/a
 
 #####remark
-+ This funciton is mostly for debugging purpose.
-
-
++ This function is mostly for debugging purpose.
 
 ##onLearningDataReceived
-```
+```objective-c
 -(void) onLearningDataReceived : (NSData*) learningData
 ```
 
@@ -64,7 +62,7 @@
 
 
 ##onLearningDataFailed
-```
+```objective-c
 -(void) onLearningDataFailed : (int) errorCode
 ```
 
