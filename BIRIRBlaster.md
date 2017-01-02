@@ -11,7 +11,7 @@ The main functions of this interface are:
 Once the class instance is created, you must call [IRKit.setIRHW](IRKit_initialization#setirhw) to assign it to the SDK.
 
 ##sendData 
-```
+```java
 int sendData(
 	byte[] irBlasterData)
 ```
@@ -27,7 +27,7 @@ invoked whenever the SDK has data to be transmit to the IR Blaster hardware (the
 
 
 ##setReceiveDataCallback 
-```
+```java
 void setReceiveDataCallback(
 	BIRReceiveDataCallback callback)
 ```
@@ -42,7 +42,7 @@ This is used for sending back data come from the IR Blaster to the SDK. It's the
 * n/a
 
 ##isConnection 
-```
+```java
 int isConnection()
 ```
 
@@ -53,11 +53,11 @@ to report the IR Blaster hardware connection status to the SDK.
 * n/a
 
 #####output
-* `ConstValue.BIROK` if the connection is estiblished, or the error code if failed.
+* `ConstValue.BIROK` if the connection is established, or the error code if failed.
 
 
 ###Sample Implementation
-```
+```java
 public class MyIrBlaster implements BIRIRBlaster {
 	
 	private BIRReceiveDataCallback mReceiveDataCallback;
