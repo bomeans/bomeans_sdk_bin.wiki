@@ -2,7 +2,7 @@
 #BIRReaderRemoteMatchCallback (protocol)
 
 ##onFormatMatchSucceeded
-```
+```objective-c
 -(void) onFormatMatchSucceeded: 
 	(NSArray*) formatMatchResultList
 ```
@@ -17,7 +17,7 @@
 + n/a
 
 #####remark
-+ This funciton is mostly for debugging purpose.
++ This function is mostly for debugging purpose.
 + `BIRReaderMatchResult` has the following public members:
 
 | member | type | description
@@ -28,7 +28,7 @@
 
 
 ##onFormatMatchFailed
-```
+```objective-c
 -(void) onFormatMatchFailed : (int) errorCode
 ```
 
@@ -42,12 +42,11 @@
 + n/a
 
 #####remark
-+ This funciton is mostly for debugging purpose.
-
++ This function is mostly for debugging purpose.
 
 
 ##onRemoteMatchSucceeded
-```
+```objective-c
 -(void) onRemoteMatchSucceeded : (NSArray*) remoteMatchResult
 ```
 
@@ -72,7 +71,7 @@
 
 
 ##onRemoteMatchFailed
-```
+```objective-c
 void onRemoteMatchFailed(
 	CloudMatchErrorCode errorCode)
 ```
