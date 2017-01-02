@@ -49,6 +49,6 @@
 
 ###[[IR Learning|BomeansIRKit_learning]]
 * [createIRReader](BomeansIRKit_learning#createirreader)
-* [BIRReader (protocol)](BIRReader)
-* [BIRReaderFormatMatchCallback (protocol)](BIRReaderFormatMatchCallback)
-* [BIRReaderRemoteMatchCallback (protocol)](BIRReaderRemoteMatchCallback)
+* [BIRReader (protocol)](BIRReader_iOS)
+* [BIRReaderFormatMatchCallback (protocol)](BIRReaderFormatMatchCallback_iOS)
+* [BIRReaderRemoteMatchCallback (protocol)](BIRReaderRemoteMatchCallback_iOS)
