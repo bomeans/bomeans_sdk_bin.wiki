@@ -1,10 +1,10 @@
 #BIRTVPicker (protocol)
 This protocol is for the manipulating the remote picking process by using presenting test buttons for user to try and get the feedback from the user according to the target appliance's reaction. 
 
-This picker inatnce is created by calling [createSmartPicker](BomeansIRKit_create#createsmartpicker).
+This picker instance is created by calling [createSmartPicker](BomeansIRKit_create#createsmartpicker).
 
 ##begin 
-```
+```objective-c
 -(NSString*) begin
 ```
 
@@ -22,7 +22,7 @@ start the picking process
 
 
 ##getNextKey 
-```
+```objective-c
 -(NSString*) getNextKey
 ```
 
@@ -39,7 +39,7 @@ get next key id for presenting to the user
 * n/a
 
 ##transmitIR 
-```
+```objective-c
 -(int) transmitIR
 ```
 
@@ -56,7 +56,7 @@ send the IR data of the current key
 * n/a
 
 ##keyResult 
-```
+```objective-c
 -(int) keyResult : (BOOL) haveWork
 ```
 
@@ -75,7 +75,7 @@ get the user feedback.
 * n/a
 
 ##getPickerResult 
-```
+```objective-c
 -(NSArray*) getPickerResult
 ```
 
