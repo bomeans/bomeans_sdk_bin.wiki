@@ -10,7 +10,7 @@
 + Start a learning session, and get the result from the callback.
 
 #####input
-+ `preferRemoteType `: preferred type for the IR matching (see remark below for more information). If you just need to get the IR learning data and store it for later use, you may not be interested in the IR format match results so simplying  just passing in `Auto` is good enough.
++ `preferRemoteType `: preferred type for the IR matching (see remark below for more information). If you just need to get the IR learning data and store it for later use, you may not be interested in the IR format match results so just simply passing in `Auto` is good enough.
 + `callback `: [BIRReaderFormatMatchCallback](BIRReaderFormatMatchCallback_iOS) callback that returns the learning results.
 
 #####output
@@ -38,7 +38,7 @@
 + start the learning process, get the matched format and matched remote controller(s) in the passing callback functions.
 
 #####input
-+ `isNewSearch`: Set to true if you are starting a new learning. Set to false if you are adding the learning to filter the previous matched result.
++ `isNewSearch`: Set to YES if you are starting a new learning. Set to NO if you are adding the learning to filter the previous matched result. Set to YES has the same effect as calling `reset` (see below) before processing the match.
 + `preferRemoteType`: AC, TV, or Auto. This affects the decision of the "best match" returned.
 + `callback`: [BIRReaderRemoteMatchCallback](BIRReaderRemoteMatchCallback_iOS) callback to receive the matching/searching results.
 
@@ -52,7 +52,7 @@
 ``` 
 
 #####description
-+ Reset the internal learning states if you have previous called `startLearningAndSearchCloud`.
++ Reset the internal learning states if you have previous called `startLearningAndSearchCloud` with `isNewSearch` set to false.
 
 #####input
 + n/a
