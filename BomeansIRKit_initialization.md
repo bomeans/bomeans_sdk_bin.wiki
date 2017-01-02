@@ -2,7 +2,7 @@
 #Initialization
 
 ##initWithKey
-```
+```objective-c
 -(id) initWithKey : (NSString*) apiKey
 ```
 
@@ -10,7 +10,7 @@
 + Initialize the SDK and get the BomeansIRKit instance.
 
 #####input
-+ ```apiKey```: api key applied from Bomeans Design
++ `apiKey`: api key applied from Bomeans Design
 
 #####output
 + `BomeansIRKit` instance
@@ -19,13 +19,13 @@
 + Must be called first for the SDK to work properly
 
 #####example
-```
+```objective-c
 BomeansIRKit *bomeansIrKit= [[BomeansIRKitalloc]initWithKey:@”your_api_key”];
 ```
 
 
 ##setUseChineseServer
-```
+```objective-c
 +(void) setUseChineseServer : (BOOL) cn
 ```
 
@@ -33,7 +33,7 @@ BomeansIRKit *bomeansIrKit= [[BomeansIRKitalloc]initWithKey:@”your_api_key”]
 + Switch to China server
 
 #####input
-+ ```cn```: YES to switch to China server, NO to switch to international server
++ `cn`: YES to switch to China server, NO to switch to international server
 
 #####output
 + n/a
@@ -43,7 +43,7 @@ BomeansIRKit *bomeansIrKit= [[BomeansIRKitalloc]initWithKey:@”your_api_key”]
 
 
 ##setIRHW
-```
+```objective-c
 +(void) setIRHW : (id<BIRIRBlaster>)yourHW
 ```
 
@@ -51,7 +51,7 @@ BomeansIRKit *bomeansIrKit= [[BomeansIRKitalloc]initWithKey:@”your_api_key”]
 + Assign a user-defined class instance which processing all the in/out traffic between the SDK and the underlying IR blaster hardware.
 
 #####input
-+ ```yourHW```: user-defined class instance which compliants the [BIRIRBlaster](BIRIRBlaster_iOS) protocol
++ `yourHW`: user-defined class instance which is compliant with the [BIRIRBlaster](BIRIRBlaster_iOS) protocol
 
 #####output
 + n/a
