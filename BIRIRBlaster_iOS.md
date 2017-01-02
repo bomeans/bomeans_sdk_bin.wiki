@@ -33,13 +33,13 @@ invoked whenever the SDK has data to be transmit to the IR Blaster hardware (the
 #####description
 This is used for sending back data come from the IR Blaster to the SDK. It's the implementor's responsibility to keep this passing callback, and call `BIRReceiveDataCallback::onDataReceived` to pass the incoming data from IR Blaster to the SDK.
 
-'BIRReceiveDataCallback::onDataReceived' has the following function prototype:
+`BIRReceiveDataCallback::onDataReceived` has the following function prototype:
 ```
 -(void) onDataReceived : (NSData*) receivedDataBytes
 ```
 
 #####input
-* `callback`: the callback function passed from the SDK for the user to send back the data come from the IR Blaster hardware. User should keep this callback in their `BIRIRBLaster` implementation for later use.
+* `callback`: the callback function passed from the SDK for the user to send back the data come from the IR Blaster hardware. User should keep this callback in their `BIRIRBlaster` implementation for later use.
 
 #####output
 * n/a
