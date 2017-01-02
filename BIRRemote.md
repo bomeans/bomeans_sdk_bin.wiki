@@ -2,7 +2,9 @@
 This interface is for the controlling of the remote controller created by `createRemote` and `createBigCombineRemote`
 
 ##getAllKeys 
-`String[] getAllKeys()`
+```java
+String[] getAllKeys()
+```
 
 #####description
 get all supported keys in this remote.
@@ -20,7 +22,7 @@ get all supported keys in this remote.
 
 
 ##transmitIR
-```
+```java
 int transmitIR(
 	String keyId,
 	String optionId)
@@ -42,7 +44,7 @@ send the IR data of the specified key
 |V|V|V|V
 
 ##setKeyOption
-```
+```java
 int setKeyOption(
 	String keyId, 
 	String optionId)
@@ -64,7 +66,7 @@ Set the remote internal state for AC type remote
 |||V|V
 
 ##beginTransmitIR
-```
+```java
 int beginTransmitIR(
 	String keyId)
 ```
@@ -84,7 +86,7 @@ start sending IR data continuously (must call `endTrasmitIR` to stop the data se
 |V|||
 
 ##endTransmitIR
-```
+```java
 void endTransmitIR()
 ```
 
@@ -104,7 +106,7 @@ stop sending IR data.
 
 
 ##getModuleName
-```
+```java
 String getModuleName()
 ```
 
@@ -124,7 +126,7 @@ get the remote id. (though a bit confusing, the module name here is actually the
 
 
 ## getBrandName
-```
+```java
 String getBrandName()
 ```
 
@@ -144,7 +146,7 @@ get the brand id for this remote
 
 
 ##setRepeatCount
-```
+```java
 void setRepeatCount(
 	int count)
 ```
@@ -165,7 +167,7 @@ set the repeat count for the IR data. The repeat count is the number of repeat f
 
 
 ##getRepeatCount
-```
+```java
 int getRepeatCount()
 ```
 
@@ -185,7 +187,7 @@ get the repeat count for the IR data for one `transmitIR` call.
 
 
 ##getActiveKeys
-```
+```java
 String[] getActiveKeys()
 ```
 
@@ -205,7 +207,7 @@ get currently activated keys of the AC type remote. Activated keys by definition
 
 	
 ##getKeyOption
-```
+```java
 BIRKeyOption getKeyOption(
 	String keyId)
 ```
@@ -220,7 +222,7 @@ get all possible options of the specified key
 + 'BIRKeyOption' describing the key options and all other information.
 
 #####remark
-* `BIRKeyOptioin` has the following public members
+* `BIRKeyOption` has the following public members
 
 | member | type | description
 |---|---|---
@@ -235,7 +237,7 @@ get all possible options of the specified key
 
 
 ##getGuiFeature
-```
+```java
 BIRGUIFeature getGuiFeature()
 ```
 
@@ -265,7 +267,7 @@ get the GUI features of this remote. These features are for helping the GUI impl
 |||V|
 
 ##getTimerKeys
-```
+```java
 String[] getTimerKeys()
 ```
 
@@ -284,7 +286,7 @@ get timer key(s) of this remote
 |||V|
 
 ##setOffTime
-```
+```java
 void setOffTime( 
 	int hour, 
 	int minute ,
@@ -308,7 +310,7 @@ set the off timer
 |||V|
 
 ##setOnTime
-```
+```java
 void setOnTime(
 	int hour, 
 	int minute,
@@ -333,7 +335,7 @@ set the on timer
 
 
 ##getACStoreDatas
-```
+```java
 ACStoreDataItem[] getACStoreDatas()
 ```
 
@@ -352,7 +354,7 @@ get the internal states of all the keys of the remote. The returned `ACStoreData
 |||V|V
 
 ##restoreACStoreDatas
-```
+```java
 boolean restoreACStoreDatas(
 	ACStoreDataItem[] storeDatas)
 ```
