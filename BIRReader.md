@@ -21,9 +21,9 @@ void startLearningAndGetData(
 
 | value | description
 | --- | ---
-| Auto | The best matched format is decided by the parsing core.
-| AC | The best matched format is the AC format if any.<br>If no AC format is matched, TV format will be selected.
-| TV | The best matched format is the TV format if any.<br>If no TV format is matched, AC format will be selected.
+| `Auto` | The best matched format is decided by the parsing core.
+| `AC` | The best matched format is the AC format if any.<br>If no AC format is matched, TV format will be selected.
+| `TV` | The best matched format is the TV format if any.<br>If no TV format is matched, AC format will be selected.
 
 
 #####example
