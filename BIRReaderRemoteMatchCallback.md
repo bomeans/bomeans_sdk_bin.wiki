@@ -4,14 +4,14 @@
 ##onFormatMatchSucceeded
 ```
 void onFormatMatchSucceeded(
-	ReaderMatchResult formatMatchResult)
+	List<ReaderMatchResult> formatMatchResultList)
 ```
 
 #####description
 + Invoked if the learned IR data matches one of the known IR format.
 
 #####input
-+ `formatMatchResult`: matched IR format(s)
++ `formatMatchResultList`: list of the matched IR formats
 
 #####output
 + n/a
