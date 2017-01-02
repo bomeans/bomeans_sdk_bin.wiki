@@ -5,6 +5,8 @@
 * [setup](IRKit_initialization#setup)
 * [setUseChineseServer](IRKit_initialization#setusechineseserver)
 * [setIRHW](IRKit_initialization#setirhw)
+* interface
+  * [BIRIRBlaster](BIRIRBlaster)
 
 ###[[Basic Information|IRKit_info]]
 * [webGetTypeList](IRKit_info#webgettypelist)
@@ -19,19 +21,24 @@
 * [createRemote](IRKit_create#createremote)
 * [createBigCombineRemote](IRKit_create#createbigcombineremote)
 * [createSmartPicker](IRKit_create#createsmartpicker)
-* [BIRRemote (interface)](BIRRemote)
+* interface
+  * [BIRRemote](BIRRemote)
+  * [BIRTVPicker](BIRTVPicker)
 
 ###[[IR Learning|IRKit_learning]]
 * [createIRReader](IRKit_learning#createirreader)
-* [BIRReader (interface)](BIRReader)
-* [BIRReaderFormatMatchCallback (interface)](BIRReaderFormatMatchCallback)
-* [BIRReaderRemoteMatchCallback (interface)](BIRReaderRemoteMatchCallback)
+* interface
+  * [BIRReader](BIRReader)
+  * [BIRReaderFormatMatchCallback](BIRReaderFormatMatchCallback)
+  * [BIRReaderRemoteMatchCallback](BIRReaderRemoteMatchCallback)
 
 ##iOS - BomeansIRKit APIs
 ###[[Initialization|BomeansIRKit_initialization]]
 * [setup](BomeansIRKit_initialization#initwithkey)
 * [setUseChineseServer](BomeansIRKit_initialization#setusechineseserver)
 * [setIRHW](BomeansIRKit_initialization#setirhw)
+* protocol
+  * [BIRIRBlaster](BIRIRBlaster_iOS)
 
 ###[[Basic Information|BomeansIRKit_info]]
 * [webGetTypeList](BomeansIRKit_info#webgettypelist)
@@ -46,9 +53,13 @@
 * [createRemoteType](BomeansIRKit_create#createremotetype)
 * [createBigCombineRemote](BomeansIRKit_create#createbigcombineremote)
 * [createSmartPicker](BomeansIRKit_create#createsmartpicker)
+* protocol
+  * [BIRRemote](BIRRemote_iOS)
+  * [BIRTVPicker](BIRTVPicker_iOS)
 
 ###[[IR Learning|BomeansIRKit_learning]]
 * [createIRReader](BomeansIRKit_learning#createirreader)
-* [BIRReader (protocol)](BIRReader_iOS)
-* [BIRReaderFormatMatchCallback (protocol)](BIRReaderFormatMatchCallback_iOS)
-* [BIRReaderRemoteMatchCallback (protocol)](BIRReaderRemoteMatchCallback_iOS)
+* protocol
+  * [BIRReader](BIRReader_iOS)
+  * [BIRReaderFormatMatchCallback](BIRReaderFormatMatchCallback_iOS)
+  * [BIRReaderRemoteMatchCallback](BIRReaderRemoteMatchCallback_iOS)
