@@ -2,7 +2,9 @@
 This protocol is for the controlling of the remote controller created by `createRemoteType` and `createBigCombineRemote`
 
 ##getAllKeys 
-`-(NSArray*) getAllKeys`
+```objective-c
+-(NSArray*) getAllKeys
+```
 
 #####description
 get all supported keys in this remote.
@@ -20,7 +22,7 @@ get all supported keys in this remote.
 
 
 ##transmitIR
-```
+```objective-c
 -(int) transmitIR : 
 	(NSString*) keyId 
 	withOption : (NSString*) option
@@ -45,7 +47,7 @@ send the IR data of the specified key
 |V|V|V|V
 
 ##setKeyOption
-```
+```objective-c
 -(int) setKeyOption : 
 	(NSString*) keyId 
 	withOption : (NSString*) option
@@ -67,12 +69,12 @@ Set the remote internal state for AC type remote
 |||V|V
 
 ##beginTransmitIR
-```
+```objective-c
 -(int) beginTransmitIR : (NSString*) keyId
 ```
 
 #####description
-start sending IR data continuously (must call `endTrasmitIR` to stop the data sending)
+start sending IR data continuously (must call `endTransmitIR` to stop the data sending)
 
 #####input
 + `keyId`: key id of the target key(button) of the remote
@@ -86,7 +88,7 @@ start sending IR data continuously (must call `endTrasmitIR` to stop the data se
 |V|||
 
 ##endTransmitIR
-```
+```objective-c
 void endTransmitIR()
 ```
 
@@ -106,7 +108,7 @@ stop sending IR data.
 
 
 ##getModuleName
-```
+```objective-c
 -(NSString*) getModuleName
 ```
 
@@ -126,7 +128,7 @@ get the remote id. (though a bit confusing, the module name here is actually the
 
 
 ## getBrandName
-```
+```objective-c
 -(NSString*) getBrandName
 ```
 
@@ -146,7 +148,7 @@ get the brand id for this remote
 
 
 ##setRepeatCount
-```
+```objective-c
 -(void) setRepeatCount : (int)count
 ```
 
@@ -166,7 +168,7 @@ set the repeat count for the IR data. The repeat count is the number of repeat f
 
 
 ##getRepeatCount
-```
+```objective-c
 -(int) getRepeatCount
 ```
 
@@ -186,7 +188,7 @@ get the repeat count for the IR data for one `transmitIR` call.
 
 
 ##getActiveKeys
-```
+```objective-c
 -(NSArray*) getActiveKeys
 ```
 
@@ -206,7 +208,7 @@ get currently activated keys of the AC type remote. Activated keys by definition
 
 	
 ##getKeyOption
-```
+```objective-c
 -(BIRKeyOption*) getKeyOption: (NSString*) keyId
 ```
 
@@ -220,7 +222,7 @@ get all possible options of the specified key
 + 'BIRKeyOption' describing the key options and all other information.
 
 #####remark
-* `BIRKeyOptioin` has the following public members
+* `BIRKeyOption` has the following public members
 
 | member | type | description
 |---|---|---
@@ -235,7 +237,7 @@ get all possible options of the specified key
 
 
 ##getGuiFeature
-```
+```objective-c
 -(BIRGUIFeature*) getGuiFeature
 ```
 
@@ -266,7 +268,7 @@ get the GUI features of this remote. These features are for helping the GUI impl
 |||V|
 
 ##getTimerKeys
-```
+```objective-c
 -(NSArray*) getTimerKeys
 ```
 
@@ -285,7 +287,7 @@ get timer key(s) of this remote
 |||V|
 
 ##setOffTime
-```
+```objective-c
 -(void) setOffTimeHour : 
 	(int)h 
 	minute :(int) m  
@@ -309,11 +311,11 @@ set the off timer
 |||V|
 
 ##setOnTime
-```
+```objective-c
 -(void) setOnTimeHour : 
 	(int)h 
-	minute :(int) m  
-	secode : (int) s
+	minute : (int) m  
+	second : (int) s
 ```
 
 #####description
@@ -334,7 +336,7 @@ set the on timer
 
 
 ##getACStoreDatas
-```
+```objective-c
 -(NSArray*) getACStoreDatas
 ```
 
@@ -354,7 +356,7 @@ get the internal states of all the keys of the remote. The returned `BIRACStoreD
 
 
 ##restoreACStoreDatas
-```
+```objective-c
 -(BOOL) restoreACStoreDatas : (NSArray*)storeData
 ```
 
