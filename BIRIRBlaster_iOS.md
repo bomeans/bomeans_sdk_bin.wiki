@@ -8,7 +8,7 @@ The main functions of this interface are:
 * Receiving IR data or commands sent from the SDK core engine that need to be pass through to the IR Blaster hardware interface.
 * Passing the received data from the IR Blaster hardware to the SDK core engine.
 
-Once the class instance is created, you must call [BomeansIRKit::setIRHW](BomeansIRKit_initialization#setirhw) to assign it to the SDK.
+Once the class instance is created, you must call [setIRHW](BomeansIRKit_initialization#setirhw) to assign it to the SDK.
 
 ##sendData 
 ```
@@ -56,30 +56,48 @@ to report the IR Blaster hardware connection status to the SDK.
 * n/a
 
 #####output
-* `BIROK` if the connection is estiblished, or the error code if failed.
+* `BIROK` if the connection is established, or the error code if failed.
 
 
 ###Sample Implementation
 ```
 // file: myHW.h
-#import <Foundation/Foundation.h>#import "IR/BIRIRBlaster.h"
+#import <Foundation/Foundation.h>
+#import "IR/BIRIRBlaster.h"
 
 @interface YouHW : NSObject<BIRIRBlaster> 
 @end
 ```
 
-```// file : YouHW.m#import "YouHW.h"#import "IR/BomeansConst.h"@implementation YouHW
+```
+// file : YouHW.m
+#import "YouHW.h"
+#import "IR/BomeansConst.h"
+@implementation YouHW
 
 
--(int) sendData : (NSData*) irBlasterData{	NSInteger size = irBlasterData.length;	const uint8_t *bytes=(const uint8_t*)irBlasterData.bytes;
+-(int) sendData : (NSData*) irBlasterData
+{
+	NSInteger size = irBlasterData.length;
+	const uint8_t *bytes=(const uint8_t*)irBlasterData.bytes;
 	
 	// send the data to the IR Blaster hardware
-	for( NSInteger index = 0 ; index < size ; ++index)	{		printf("index = %d value = %xH\n", index, bytes[index]); 
-	}	// return BIROK if succeeded, or other error code if failed.
+	for( NSInteger index = 0 ; index < size ; ++index)
+	{
+		printf("index = %d value = %xH\n", index, bytes[index]); 
+	}
+
+	// return BIROK if succeeded, or other error code if failed.
 	// error code can be one of those listed in BomeansConst.h
-	// or any user-defined code larger than BIR_CustomerErrorBegin(0x40000000)	return BIROK;}-(int) isConnection{	// returns BIROK if IR Blaster hardware is connected, or 
+	// or any user-defined code larger than BIR_CustomerErrorBegin(0x40000000)
+	return BIROK;
+}
+
+-(int) isConnection{
+	// returns BIROK if IR Blaster hardware is connected, or 
 	// error code if not.
-	return BIROK;} 
+	return BIROK;
+} 
 
 -(void) setReceiveDataCallback: (id<BIRReceiveDataCallback>) callback
 {
