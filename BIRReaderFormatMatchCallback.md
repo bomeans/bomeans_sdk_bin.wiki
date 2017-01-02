@@ -2,7 +2,7 @@
 #BIRReaderFormatMatchCallback (interface)
 
 ##onFormatMatchSucceeded
-```
+```java
 void onFormatMatchSucceeded(
 	ReaderMatchResult formatMatchResult)
 ```
@@ -17,7 +17,7 @@ void onFormatMatchSucceeded(
 + n/a
 
 #####remark
-+ This funciton is mostly for debugging purpose.
++ This function is mostly for debugging purpose.
 + `ReaderMatchResult` has the following public members:
 
 | member | type | description
@@ -29,7 +29,7 @@ void onFormatMatchSucceeded(
 
 
 ##onFormatMatchFailed
-```
+```java
 void onFormatMatchFailed(
 	FormatParsingErrorCode errorCode)
 ```
@@ -44,12 +44,12 @@ void onFormatMatchFailed(
 + n/a
 
 #####remark
-+ This funciton is mostly for debugging purpose.
++ This function is mostly for debugging purpose.
 
 
 
 ##onLearningDataReceived
-```
+```java
 void onLearningDataReceived(
 	byte[] learningData)
 ```
@@ -67,7 +67,7 @@ void onLearningDataReceived(
 
 
 ##onLearningDataFailed
-```
+```java
 void onLearningDataFailed(
 	LearningErrorCode errorCode)
 ```
