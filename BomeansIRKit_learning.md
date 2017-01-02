@@ -2,7 +2,7 @@
 #IR Learning
 
 ##createIRReader
-```
+```objective-c
 -(id<BIRReader>) createIRReader : (BOOL)newData
 ``` 
 
