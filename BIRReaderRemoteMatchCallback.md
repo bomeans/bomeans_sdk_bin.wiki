@@ -2,7 +2,7 @@
 #BIRReaderRemoteMatchCallback (interface)
 
 ##onFormatMatchSucceeded
-```
+```java
 void onFormatMatchSucceeded(
 	List<ReaderMatchResult> formatMatchResultList)
 ```
@@ -17,7 +17,7 @@ void onFormatMatchSucceeded(
 + n/a
 
 #####remark
-+ This funciton is mostly for debugging purpose.
++ This function is mostly for debugging purpose.
 + `ReaderMatchResult` has the following public members:
 
 | member | type | description
@@ -29,7 +29,7 @@ void onFormatMatchSucceeded(
 
 
 ##onFormatMatchFailed
-```
+```java
 void onFormatMatchFailed(
 	FormatParsingErrorCode errorCode)
 ```
@@ -44,12 +44,12 @@ void onFormatMatchFailed(
 + n/a
 
 #####remark
-+ This funciton is mostly for debugging purpose.
++ This function is mostly for debugging purpose.
 
 
 
 ##onRemoteMatchSucceeded
-```
+```java
 void onRemoteMatchSucceeded(
 	List<RemoteMatchResult> remoteMatchResultList)
 ```
@@ -75,7 +75,7 @@ void onRemoteMatchSucceeded(
 
 
 ##onRemoteMatchFailed
-```
+```java
 void onRemoteMatchFailed(
 	CloudMatchErrorCode errorCode)
 ```
