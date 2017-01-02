@@ -2,7 +2,7 @@
 #Getting IR Database Information
 
 ##webGetTypeList
-```
+```objective-c
 -(NSArray*) webGetTypeList : 
 	(NSString*)language 
 	getNew : (BOOL) newData
@@ -12,8 +12,8 @@
 + get the supported appliance category (type) list.
 
 #####input
-+ ```language```: language(location) code such as "cn", "tw", "en", etc.
-+ ```newData```: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any.
++ `language`: language(location) code such as "cn", "tw", "en", etc.
++ `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any.
 
 
 #####output
@@ -30,10 +30,12 @@
 
 
 ##webGetBrandList
-```
+```objective-c
 -(NSArray*) webGetBrandList : 
 	(NSString*)typeId 
-	start : (int)start	number : (int)number	language : (NSString*)language 
+	start : (int)start
+	number : (int)number
+	language : (NSString*)language 
 	brandName : (NSString*)brandName 
 	getNew : (BOOL) newData
 ```
@@ -63,10 +65,13 @@
 
 
 ##webGetTopBrandList
-```
+```objective-c
 -(NSArray*) webGetTopBrandList: 
 	(NSString*)typeId 
-	start : (int)start	number : (int)num	language : (NSString*)lang	getNew : (BOOL)newData
+	start : (int)start
+	number : (int)num
+	language : (NSString*)lang
+	getNew : (BOOL)newData
 ```
 
 #####description
@@ -87,10 +92,11 @@
 
 
 ##webGetRemoteModelList
-```
+```objective-c
 -(NSArray*) webGetRemoteModelList : 
 	(NSString*)typeId 
-	andBrand : (NSString*)brandId	getNew : (BOOL)newData
+	andBrand : (NSString*)brandId
+	getNew : (BOOL)newData
 ```
 
 #####description
@@ -115,7 +121,7 @@
 | `releaseTime` | NSString* | date this remote been added to the database.
 
 ##webGetKeyName
-```
+```objective-c
 -(NSArray*) webGetKeyName : 
 	(NSString*)typeId 
 	language : (NSString*)lang 
@@ -144,7 +150,7 @@
 
 
 ##webGetSmartPickerKeyList
-```
+```objective-c
 -(NSArray*) webGetSmartPickerKeyList : 
 	(NSString*)typeId 
 	getNew : (BOOL)newData
@@ -162,7 +168,7 @@
 
 
 ##webVSearch
-```
+```objective-c
 -(BIRVoiceSearchResultItem*) webVSearch : 
 	(NSString*)voiceCommand 
 	language : (NSString*)lang
@@ -207,20 +213,31 @@ where `KeyItem` has the following public members:
 
 
 ##example
-```
+```objective-c
 BomeansIRKit *kit=[[BomeansIRKit alloc]initWithKey:@”yourKey”];
 
-// get all typesNSArray *types=[kit webGetTypeList:@"cn"];
+// get all types
+NSArray *types=[kit webGetTypeList:@"cn"];
 
-// get the brand listBIRTypeItem *type0=types[0];NSArray *brands= [kit webGetBrandList:type0.typeId	start:0 number:100	language:@"cn"	brandName:nil];
+// get the brand list
+BIRTypeItem *type0=types[0];
+NSArray *brands= [kit webGetBrandList:type0.typeId
+	start:0 number:100
+	language:@"cn"
+	brandName:nil];
 	
-// get the remote listBIRBrandItem *brandName0=brands[0];NSArray *models = [kit webGetRemoteModelList:type0.typeId	andBrand:brandName0.brandId];
+// get the remote list
+BIRBrandItem *brandName0=brands[0];
+NSArray *models = [kit webGetRemoteModelList:type0.typeId
+	andBrand:brandName0.brandId];
 	
-// create a remoteBIRModelItem *model0 = models[0];
+// create a remote
+BIRModelItem *model0 = models[0];
 id<BIRRemote> myRemote = [kit createRemoteType:type0.typeId 	withBrand:brandName0.brandId 
 	andModel:model0.model];
 	
-// get all keysNSArray *keys= [myRemote getAllKeys];
+// get all keys
+NSArray *keys= [myRemote getAllKeys];
 
 // send IR data
 [myRemote transmitIR:keys[0] withOption:nil];
