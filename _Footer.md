@@ -1,1 +1,1 @@
-####Bomeans Design http://www.bomeans.com
+<center><sub>[Bomeans Design](http://www.bomeans.com)</sub></center>
