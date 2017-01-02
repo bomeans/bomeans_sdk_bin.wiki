@@ -15,14 +15,11 @@ void createIRReader(
 + `refresh`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 + `callback`: callback thats will be invoked when the IR reader is created. The [BIRReader](BIRReader) will be returned if succeeded.
 
-#####note
-+ The `BIRReader` interface contains the main APIs for manipulating the IR learning.
-
 #####output
 + n/a
 
 #####remark
-+ The created IR reader implements [BIRReader](BIRReader) interface.
++ The created IR reader implements [BIRReader](BIRReader) interface which contains the main APIs for manipulating the IR learning.
 
 #####example
 ```
