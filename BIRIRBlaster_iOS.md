@@ -11,7 +11,7 @@ The main functions of this interface are:
 Once the class instance is created, you must call [setIRHW](BomeansIRKit_initialization#setirhw) to assign it to the SDK.
 
 ##sendData 
-```
+```objective-c
 -(int) sendData : (NSData*) irBlasterData
 ```
 
@@ -26,7 +26,7 @@ invoked whenever the SDK has data to be transmit to the IR Blaster hardware (the
 
 
 ##setReceiveDataCallback 
-```
+```objective-c
 -(void) setReceiveDataCallback: (id<BIRReceiveDataCallback>) callback
 ```
 
@@ -34,7 +34,7 @@ invoked whenever the SDK has data to be transmit to the IR Blaster hardware (the
 This is used for sending back data come from the IR Blaster to the SDK. It's the implementor's responsibility to keep this passing callback, and call `BIRReceiveDataCallback::onDataReceived` to pass the incoming data from IR Blaster to the SDK.
 
 `BIRReceiveDataCallback::onDataReceived` has the following function prototype:
-```
+```objective-c
 -(void) onDataReceived : (NSData*) receivedDataBytes
 ```
 
@@ -45,7 +45,7 @@ This is used for sending back data come from the IR Blaster to the SDK. It's the
 * n/a
 
 ##isConnection 
-```
+```objective-c
 -(int) isConnection
 ```
 
@@ -60,7 +60,7 @@ to report the IR Blaster hardware connection status to the SDK.
 
 
 ###Sample Implementation
-```
+```objective-c
 // file: myHW.h
 #import <Foundation/Foundation.h>
 #import "IR/BIRIRBlaster.h"
@@ -69,7 +69,7 @@ to report the IR Blaster hardware connection status to the SDK.
 @end
 ```
 
-```
+```objective-c
 // file : YouHW.m
 #import "YouHW.h"
 #import "IR/BomeansConst.h"
