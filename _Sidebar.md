@@ -19,6 +19,13 @@
 * [createRemote](IRKit_create#createremote)
 * [createBigCombineRemote](IRKit_create#createbigcombineremote)
 * [createSmartPicker](IRKit_create#createsmartpicker)
+* [BIRRemote (interface)](BIRRemote)
+
+###[[IR Learning|IRKit_learning]]
+* [createIRReader](IRKit_learning#createirreader)
+* [BIRReader (interface)](BIRReader)
+* [BIRReaderFormatMatchCallback (interface)](BIRReaderFormatMatchCallback)
+* [BIRReaderRemoteMatchCallback (interface)](BIRReaderRemoteMatchCallback)
 
 ##iOS - BomeansIRKit APIs
 ###[[Initialization|BomeansIRKit_initialization]]
@@ -39,3 +46,9 @@
 * [createRemoteType](BomeansIRKit_create#createremotetype)
 * [createBigCombineRemote](BomeansIRKit_create#createbigcombineremote)
 * [createSmartPicker](BomeansIRKit_create#createsmartpicker)
+
+###[[IR Learning|BomeansIRKit_learning]]
+* [createIRReader](BomeansIRKit_learning#createirreader)
+* [BIRReader (protocol)](BIRReader)
+* [BIRReaderFormatMatchCallback (protocol)](BIRReaderFormatMatchCallback)
+* [BIRReaderRemoteMatchCallback (protocol)](BIRReaderRemoteMatchCallback)
