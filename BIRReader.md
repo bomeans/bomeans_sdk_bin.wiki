@@ -1,6 +1,6 @@
 #BIRReader (interface)
 ##startLearningAndGetData
-```
+```java
 void startLearningAndGetData(
 	PREFER_REMOTE_TYPE preferRemoteType, 
 	BIRReaderFormatMatchCallback callback)
@@ -10,7 +10,7 @@ void startLearningAndGetData(
 + Start a learning session, and get the result from the callback.
 
 #####input
-+ `preferRemoteType `: preferred type for the IR matching (see remark below for more information). If you just need to get the IR learning data and store it for later use, you may not be interested in the IR format match results so simplying  just passing in `Auto` is good enough.
++ `preferRemoteType `: preferred type for the IR matching (see remark below for more information). If you just need to get the IR learning data and store it for later use, you may not be interested in the IR format match results so just simply passing in `Auto` is good enough.
 + `callback `: [BIRReaderFormatMatchCallback](BIRReaderFormatMatchCallback) callback that returns the learning results.
 
 #####output
@@ -27,7 +27,7 @@ void startLearningAndGetData(
 
 
 #####example
-```
+```java
 byte[] mMyIrLearningData;
 
 mIrReader.startLearningAndGetData(
@@ -39,8 +39,8 @@ mIrReader.startLearningAndGetData(
    			BIRReader.ReaderMatchResult readerMatchResult) {
 		// The matched IR formats are returned here. The match format(s)
 		// is useful for debugging.
-		// If the IR format is not insterested, simply keep 
-		// the function body empty ehre. 
+		// If the IR format is not interested, simply keep 
+		// the function body empty here. 
 		myFormatMatchResultHandler(readerMatchResult);
     }
 
@@ -65,7 +65,7 @@ mIrReader.startLearningAndGetData(
 ```
 
 ##startLearningAndSearchCloud
-```
+```java
 void startLearningAndSearchCloud(
 	boolean isNewSearch, 
 	PREFER_REMOTE_TYPE preferRemoteType, 
@@ -84,7 +84,7 @@ void startLearningAndSearchCloud(
 + n/a 
 
 #####example
-```
+```java
 mIrReader.startLearningAndSearchCloud(
 	isNewSearch, 
 	type, 
@@ -110,8 +110,8 @@ mIrReader.startLearningAndSearchCloud(
 
        // The matched IR formats are returned here. The match format(s)
 		// is useful for debugging.
-		// If the IR format is not insterested, simply keep 
-		// the function body empty ehre. 
+		// If the IR format is not interested, simply keep 
+		// the function body empty here. 
 		myFormatMatchResultHandler(readerMatchResult);
     }
 
@@ -124,7 +124,7 @@ mIrReader.startLearningAndSearchCloud(
 ```
 
 ##reset
-```
+```java
 void reset()
 ``` 
 
@@ -138,10 +138,10 @@ void reset()
 + n/a
 
 #####remark
-+ `startLearningAndSearchCloud` supports the so-called <i>accumulated matching</i> for TV-like remotes. <br>when the `startLearningAndSearchCloud` is continuously invoked, the IR learning data previously sent will be kept in the internal memory for filtering the matching remotes. That is, you can have more accurate match result if several IR learning data belong to the same remote cotroller is passed in `startLearningAndSearchCloud`.<br>Calling `reset` will reset the internal memory to start a new accumulated matching.
++ `startLearningAndSearchCloud` supports the so-called <i>accumulated matching</i> for TV-like remotes. <br>when the `startLearningAndSearchCloud` is continuously invoked, the IR learning data previously sent will be kept in the internal memory for filtering the matching remotes. That is, you can have more accurate match result if several IR learning data belong to the same remote controller is passed in `startLearningAndSearchCloud`.<br>Calling `reset` will reset the internal memory to start a new accumulated matching.
 
 ##stopLearning
-```
+```java
 int stopLearning()
 ``` 
 
@@ -152,12 +152,12 @@ int stopLearning()
 + n/a
 
 #####output
-+ ConstValue.BIROK if succeeded, other error code if failed. 
++ `ConstValue.BIROK` if succeeded, other error code if failed. 
 	
 
 
 ##sendLearningData
-```
+```java
 int sendLearningData(byte[] learningData)
 ``` 
 
@@ -168,6 +168,6 @@ int sendLearningData(byte[] learningData)
 + `learningData`: The IR data is the raw data bytes returned from the callback of `startLearningAndGetData`.
 
 #####output
-+ ConstValue.BIROK if succeeded, other error code if failed. 
++ `ConstValue.BIROK` if succeeded, other error code if failed. 
 
 	
