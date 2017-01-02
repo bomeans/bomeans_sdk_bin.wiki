@@ -2,7 +2,7 @@
 #Create Remote Controller
 
 ##createRemote
-```
+```java
 AsyncTask<?,?,?> createRemote(
 	String typeId,
 	String brandId,
@@ -29,7 +29,7 @@ AsyncTask<?,?,?> createRemote(
 + AsyncTask if succeeded, or null if failed. 
 
 #####remark
-+ The returned AsyncTask can be used to cancel the dowloading.
++ The returned AsyncTask can be used to cancel the downloading.
 + The created remote implements [BIRRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/BIRRemote) interface.
 
 #####availability
@@ -38,7 +38,7 @@ AsyncTask<?,?,?> createRemote(
 | V | V (Simplified-keys) | V | V (Simplified-keys)
 
 #####example
-```
+```java
 AsyncTask<?, ?, ?> task = IRKit.createRemote(typeId, brandId, remoteId, getNew, new IRemoteCreateCallBack() {
 
 	@Override
@@ -60,7 +60,7 @@ AsyncTask<?, ?, ?> task = IRKit.createRemote(typeId, brandId, remoteId, getNew, 
 ```
 
 ##createBigCombineRemote
-```
+```java
 AsyncTask<?,?,?> createBigCombineRemote(
 	String typeId,
 	String brandId, 
@@ -81,7 +81,7 @@ AsyncTask<?,?,?> createBigCombineRemote(
 + AsyncTask if succeeded, or null if failed. 
 
 #####remark
-+ The returned AsyncTask can be used to cancel the dowloading.
++ The returned AsyncTask can be used to cancel the downloading.
 + The created remote implements [BIRRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/BIRRemote) interface.
 
 #####availability
@@ -90,7 +90,7 @@ AsyncTask<?,?,?> createBigCombineRemote(
 | | V |  | 
 
 #####example
-```
+```java
 AsyncTask<?, ?, ?> task = IRKit.createBigCombineRemote(typeId, brandId, getNew, new IRemoteCreateCallBack() {
 
 	@Override
@@ -112,7 +112,7 @@ AsyncTask<?, ?, ?> task = IRKit.createBigCombineRemote(typeId, brandId, getNew, 
 ```
 
 ##createSmartPicker
-```
+```java
 AsyncTask<?,?,?> createSmartPicker(
 	String typeId,
 	String brandId,
@@ -133,7 +133,7 @@ AsyncTask<?,?,?> createSmartPicker(
 + AsyncTask if succeeded, or null if failed. 
 
 #####remark
-+ The returned AsyncTask can be used to cancel the dowloading.
++ The returned AsyncTask can be used to cancel the downloading.
 + The created remote implements [BIRTVPicker](https://github.com/bomeans/bomeans_sdk_bin/wiki/BIRTVPicker) interface.
 
 #####availability
@@ -142,7 +142,7 @@ AsyncTask<?,?,?> createSmartPicker(
 | V | |  | 
 
 #####example
-```
+```java
 AsyncTask<?, ?, ?> task = IRKit.createSmartPicker(typeId, brandId, getNew, new IRemoteCreateCallBack() {
 
 	@Override
