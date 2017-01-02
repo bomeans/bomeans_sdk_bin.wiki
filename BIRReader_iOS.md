@@ -1,6 +1,6 @@
 #BIRReader (protocol)
 ##startLearningAndGetData
-```
+```objective-c
 -(void) startLearningAndGetData : 
 	(int) preferRemoteType
 	withCallBack : (id<BIRReaderFormatMatchCallback>) callback
@@ -27,7 +27,7 @@
 
 
 ##startLearningAndSearchCloud
-```
+```objective-c
 -(void) startLearningAndSearchCloud : 
 	(BOOL) isNewSearch
 	remoteType : (int) preferRemoteType
@@ -47,7 +47,7 @@
 
 
 ##reset
-```
+```objective-c
 -(void) reset
 ``` 
 
@@ -61,10 +61,10 @@
 + n/a
 
 #####remark
-+ `startLearningAndSearchCloud` supports the so-called <i>accumulated matching</i> for TV-like remotes. <br>when the `startLearningAndSearchCloud` is continuously invoked, the IR learning data previously sent will be kept in the internal memory for filtering the matching remotes. That is, you can have more accurate match result if several IR learning data belong to the same remote cotroller is passed in `startLearningAndSearchCloud`.<br>Calling `reset` will reset the internal memory to start a new accumulated matching.
++ `startLearningAndSearchCloud` supports the so-called <i>accumulated matching</i> for TV-like remotes. <br>when the `startLearningAndSearchCloud` is continuously invoked, the IR learning data previously sent will be kept in the internal memory for filtering the matching remotes. That is, you can have more accurate match result if several IR learning data belong to the same remote controller is passed in `startLearningAndSearchCloud`.<br>Calling `reset` will reset the internal memory to start a new accumulated matching.
 
 ##stopLearning
-```
+```objective-c
 -(int) stopLearning
 ``` 
 
@@ -77,10 +77,8 @@
 #####output
 + `BIROK` if succeeded, other error code if failed. 
 	
-
-
 ##sendLearningData
-```
+```objective-c
 -(int) sendLearningData : (NSData*) learningData
 ``` 
 
