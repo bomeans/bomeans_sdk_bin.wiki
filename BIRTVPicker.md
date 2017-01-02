@@ -4,7 +4,9 @@ This interface is for the manipulating the remote picking process by using prese
 This picker inatnce is created by calling [IRKit.createSmartPicker](IRKit_create#createsmartpicker).
 
 ##begin 
-`String begin()`
+```java
+String begin()
+```
 
 #####description
 start the picking process
@@ -20,7 +22,9 @@ start the picking process
 
 
 ##getNextKey 
-`String getNextKey()`
+```java
+String getNextKey()
+```
 
 #####description
 get next key id for presenting to the user
@@ -35,7 +39,9 @@ get next key id for presenting to the user
 * n/a
 
 ##transmitIR 
-`int transmitIR()`
+```java
+int transmitIR()
+```
 
 #####description
 send the IR data of the current key
@@ -50,7 +56,7 @@ send the IR data of the current key
 * n/a
 
 ##keyResult 
-```
+```java
 int keyResult(
 	boolean isWork)
 ```
@@ -70,7 +76,7 @@ get the user feedback.
 * n/a
 
 ##getPickerResult 
-```
+```java
 RemoteUID[] getPickerResult()
 ```
 
