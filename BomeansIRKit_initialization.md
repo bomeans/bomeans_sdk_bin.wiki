@@ -44,14 +44,14 @@ BomeansIRKit *bomeansIrKit= [[BomeansIRKitalloc]initWithKey:@”your_api_key”]
 
 ##setIRHW
 ```
-+(void) setIRHW : (id<BIRIrHW>)yourHW
++(void) setIRHW : (id<BIRIRBlaster>)yourHW
 ```
 
 #####description
 + Assign a user-defined class instance which processing all the in/out traffic between the SDK and the underlying IR blaster hardware.
 
 #####input
-+ ```yourHW```: user-defined class instance which compliants the [BIRIrHW](BIRIrHW) protocol
++ ```yourHW```: user-defined class instance which compliants the [BIRIRBlaster](BIRIRBlaster_iOS) protocol
 
 #####output
 + n/a
