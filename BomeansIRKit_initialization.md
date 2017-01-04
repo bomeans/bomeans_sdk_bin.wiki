@@ -20,7 +20,7 @@
 
 #####example
 ```objective-c
-BomeansIRKit *bomeansIrKit= [[BomeansIRKitalloc]initWithKey:@”your_api_key”];
+BomeansIRKit *bomeansIrKit= [[BomeansIRKit alloc]initWithKey:@”your_api_key”];
 ```
 
 
