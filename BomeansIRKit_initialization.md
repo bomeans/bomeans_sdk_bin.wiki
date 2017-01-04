@@ -26,14 +26,14 @@ BomeansIRKit *bomeansIrKit= [[BomeansIRKit alloc]initWithKey:@”your_api_key”
 
 ##setUseChineseServer
 ```objective-c
-+(void) setUseChineseServer : (BOOL) cn
++(void) setUseChineseServer : (BOOL) ch
 ```
 
 #####description
 + Switch to China server
 
 #####input
-+ `cn`: YES to switch to China server, NO to switch to international server
++ `ch`: YES to switch to China server, NO to switch to international server
 
 #####output
 + n/a
