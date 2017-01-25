@@ -3,8 +3,7 @@
 
 ##onFormatMatchSucceeded
 ```objective-c
--(void) onFormatMatchSucceeded: 
-	(NSArray*) formatMatchResultList
+-(void) onFormatMatchSucceeded: (NSArray*) formatMatchResultList
 ```
 
 #####description
