@@ -4,7 +4,7 @@
 ##webGetTypeList
 ```objective-c
 -(NSArray*) webGetTypeList : (NSString*)language 
-		getNew : (BOOL) newData
+	getNew : (BOOL) newData
 ``` 
 
 #####description
@@ -31,11 +31,11 @@
 ##webGetBrandList
 ```objective-c
 -(NSArray*) webGetBrandList : (NSString*)typeId 
-	    start : (int)start
-	    number : (int)number
-	    language : (NSString*)language 
-	    brandName : (NSString*)brandName 
-	    getNew : (BOOL) newData
+	start : (int)start
+	number : (int)number
+	language : (NSString*)language 
+	brandName : (NSString*)brandName 
+	getNew : (BOOL) newData
 ```
 
 #####description
@@ -65,10 +65,10 @@
 ##webGetTopBrandList
 ```objective-c
 -(NSArray*) webGetTopBrandList : (NSString*)typeId 
-	    start : (int)start
-	    number : (int)num
-	    language : (NSString*)lang
-	    getNew : (BOOL)newData
+	start : (int)start
+	number : (int)num
+	language : (NSString*)lang
+	getNew : (BOOL)newData
 ```
 
 #####description
@@ -91,8 +91,8 @@
 ##webGetRemoteModelList
 ```objective-c
 -(NSArray*) webGetRemoteModelList : (NSString*)typeId 
-	    andBrand : (NSString*)brandId
-	    getNew : (BOOL)newData
+	andBrand : (NSString*)brandId
+	getNew : (BOOL)newData
 ```
 
 #####description
@@ -119,8 +119,8 @@
 ##webGetKeyName
 ```objective-c
 -(NSArray*) webGetKeyName : (NSString*)typeId 
-	    language : (NSString*)lang 
-	    getNew : (BOOL) newData
+	language : (NSString*)lang 
+	getNew : (BOOL) newData
 ```
 
 #####description
@@ -147,7 +147,7 @@
 ##webGetSmartPickerKeyList
 ```objective-c
 -(NSArray*) webGetSmartPickerKeyList : (NSString*)typeId 
-	    getNew : (BOOL)newData
+	getNew : (BOOL)newData
 ```
 
 #####description
@@ -164,7 +164,7 @@
 ##webVSearch
 ```objective-c
 -(BIRVoiceSearchResultItem*) webVSearch : (NSString*)voiceCommand 
-	                     language : (NSString*)lang
+	language : (NSString*)lang
 ```
 
 #####description
