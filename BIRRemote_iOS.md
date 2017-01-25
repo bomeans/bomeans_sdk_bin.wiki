@@ -23,8 +23,7 @@ get all supported keys in this remote.
 
 ##transmitIR
 ```objective-c
--(int) transmitIR : 
-	(NSString*) keyId 
+-(int) transmitIR : (NSString*) keyId 
 	withOption : (NSString*) option
 ```
 
@@ -48,8 +47,7 @@ send the IR data of the specified key
 
 ##setKeyOption
 ```objective-c
--(int) setKeyOption : 
-	(NSString*) keyId 
+-(int) setKeyOption : (NSString*) keyId 
 	withOption : (NSString*) option
 ```
 
@@ -288,8 +286,7 @@ get timer key(s) of this remote
 
 ##setOffTime
 ```objective-c
--(void) setOffTimeHour : 
-	(int)h 
+-(void) setOffTimeHour : (int)h 
 	minute :(int) m  
 	second : (int) s
 ```
@@ -312,8 +309,7 @@ set the off timer
 
 ##setOnTime
 ```objective-c
--(void) setOnTimeHour : 
-	(int)h 
+-(void) setOnTimeHour : (int)h 
 	minute : (int) m  
 	second : (int) s
 ```
