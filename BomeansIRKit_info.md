@@ -4,7 +4,7 @@
 ##webGetTypeList
 ```objective-c
 -(NSArray*) webGetTypeList : (NSString*)language 
-	    getNew : (BOOL) newData
+		getNew : (BOOL) newData
 ``` 
 
 #####description
