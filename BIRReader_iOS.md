@@ -1,8 +1,7 @@
 #BIRReader (protocol)
 ##startLearningAndGetData
 ```objective-c
--(void) startLearningAndGetData : 
-	(int) preferRemoteType
+-(void) startLearningAndGetData : (int) preferRemoteType
 	withCallBack : (id<BIRReaderFormatMatchCallback>) callback
 ``` 
 
@@ -28,8 +27,7 @@
 
 ##startLearningAndSearchCloud
 ```objective-c
--(void) startLearningAndSearchCloud : 
-	(BOOL) isNewSearch
+-(void) startLearningAndSearchCloud : (BOOL) isNewSearch
 	remoteType : (int) preferRemoteType
 	withCallBack : (id<BIRReaderRemoteMatchCallback>) callback
 ``` 
