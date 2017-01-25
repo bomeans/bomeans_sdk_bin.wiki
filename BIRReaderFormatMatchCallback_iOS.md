@@ -3,8 +3,7 @@
 
 ##onFormatMatchSucceeded
 ```objective-c
--(void) onFormatMatchSucceeded : 
-	(BIRReaderMatchResult*) formatMatchResult
+-(void) onFormatMatchSucceeded : (BIRReaderMatchResult*) formatMatchResult
 ```
 
 #####description
