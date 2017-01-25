@@ -3,9 +3,10 @@
 
 ##createRemoteType
 ```
--(id <BIRRemote>) createRemoteType :
-	(NSString*)type 
-	withBrand : (NSString*) brand	andModel : (NSString*) model	getNew:(BOOL)newData
+-(id <BIRRemote>) createRemoteType : (NSString*)type 
+	withBrand : (NSString*) brand
+	andModel : (NSString*) model
+	getNew:(BOOL)newData
 ``` 
 
 #####description
@@ -31,18 +32,27 @@
 
 #####example
 ```
-// initializeBomeansIRKit *bomeansIrKit= [[BomeansIRKitalloc]initWithKey:@”yourKey”];// create a TV remoteid myRemote = [bomeansIrKitcreateRemoteType:@"1" withBrand:@"13" andModel:@"LCD09"];
+// initialize
+BomeansIRKit *bomeansIrKit= [[BomeansIRKitalloc]initWithKey:@”yourKey”];
 
-// create a TV simplified-key universal remoteid myRemote = [bomeansIrKit createRemoteType:@"1" withBrand:@"13" andModel:nil];
+// create a TV remote
+id myRemote = [bomeansIrKitcreateRemoteType:@"1" withBrand:@"13" andModel:@"LCD09"];
 
-// create an AC remoteid myAC = [bomKit createRemoteType:@"2" withBrand:@"1449" andModel:@"DAIKIN-423A13"];
-// create an AC simplified-key universal remoteid myAC = [bomKit createRemoteType:@"2" withBrand:@"1449" andModel:nil];
+// create a TV simplified-key universal remote
+id myRemote = [bomeansIrKit createRemoteType:@"1" withBrand:@"13" andModel:nil];
+
+// create an AC remote
+id myAC = [bomKit createRemoteType:@"2" withBrand:@"1449" andModel:@"DAIKIN-423A13"];
+
+// create an AC simplified-key universal remote
+id myAC = [bomKit createRemoteType:@"2" withBrand:@"1449" andModel:nil];
 ```
 
 ##createBigCombineRemote
 ```
--(id<BIRRemote>) createBigCombineRemote : 
-	(NSString*)type	withBrand : (NSString*) brand	getNew : (BOOL)newData
+-(id<BIRRemote>) createBigCombineRemote : (NSString*)type
+	withBrand : (NSString*) brand
+	getNew : (BOOL)newData
 ``` 
 
 #####description
@@ -69,8 +79,7 @@ id myFullKeyRemote = [bomKit createBigCombineRemote:@"1" withBrand:@"1449" ];
 
 ##createSmartPicker
 ```
--(id) createSmartPicker : 
-	(NSString*)type 
+-(id) createSmartPicker : (NSString*)type 
 	withBrand : (NSString*)brand 
 	getNew:(BOOL)newData
 ``` 
