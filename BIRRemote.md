@@ -1,125 +1,125 @@
-#BIRRemote (interface)
+# BIRRemote (interface)
 This interface is for the controlling of the remote controller created by `createRemote` and `createBigCombineRemote`
 
-##getAllKeys 
+## getAllKeys 
 ```java
 String[] getAllKeys()
 ```
 
-#####description
+##### description
 get all supported keys in this remote.
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * string array contains all the key ids.
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|V|V|V
 
 
-##transmitIR
+## transmitIR
 ```java
 int transmitIR(
 	String keyId,
 	String optionId)
 ```
 
-#####description
+##### description
 send the IR data of the specified key
 
-#####input
+##### input
 + `keyId`: key id of the target key(button) of the remote
 + `optionId`: key option id of the target key state(option). Set to null for non-AC type of remote.
 
-#####output
+##### output
 + 0(`ConstValue.BIROK`) if succeeded, or error code if failed
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|V|V|V
 
-##setKeyOption
+## setKeyOption
 ```java
 int setKeyOption(
 	String keyId, 
 	String optionId)
 ```
 
-#####description
+##### description
 Set the remote internal state for AC type remote
 
-#####input
+##### input
 + `keyId`: key id of the target key(button) of the remote
 + `optionId`: key option id of the target key state(option)
 
-#####output
+##### output
 + 0(`ConstValue.BIROK`) if succeeded, or error code if failed
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|V
 
-##beginTransmitIR
+## beginTransmitIR
 ```java
 int beginTransmitIR(
 	String keyId)
 ```
 
-#####description
+##### description
 start sending IR data continuously (must call `endTrasmitIR` to stop the data sending)
 
-#####input
+##### input
 + `keyId`: key id of the target key(button) of the remote
  
-#####output
+##### output
 + 0(`ConstValue.BIROK`) if succeeded, or error code if failed
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|||
 
-##endTransmitIR
+## endTransmitIR
 ```java
 void endTransmitIR()
 ```
 
-#####description
+##### description
 stop sending IR data.
 
-#####input
+##### input
 + n/a
  
-#####output
+##### output
 + n/a
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|||
 
 
-##getModuleName
+## getModuleName
 ```java
 String getModuleName()
 ```
 
-#####description
+##### description
 get the remote id. (though a bit confusing, the module name here is actually the remote id which is used for uniquely identifying the remote entry in the database.)
 
-#####input
+##### input
 + n/a
  
-#####output
+##### output
 + remote id
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V||V|
@@ -130,98 +130,98 @@ get the remote id. (though a bit confusing, the module name here is actually the
 String getBrandName()
 ```
 
-#####description
+##### description
 get the brand id for this remote
 
-#####input
+##### input
 + n/a
  
-#####output
+##### output
 + brand id
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|V|V|V
 
 
-##setRepeatCount
+## setRepeatCount
 ```java
 void setRepeatCount(
 	int count)
 ```
 
-#####description
+##### description
 set the repeat count for the IR data. The repeat count is the number of repeat frames to be sent for one `transmitIR` call. 
 
-#####input
+##### input
 + `count`: number of repeat frames
  
-#####output
+##### output
 + n/a
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|||
 
 
-##getRepeatCount
+## getRepeatCount
 ```java
 int getRepeatCount()
 ```
 
-#####description
+##### description
 get the repeat count for the IR data for one `transmitIR` call. 
 
-#####input
+##### input
 + n/a 
  
-#####output
+##### output
 + number of repeat frames
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|||
 
 
-##getActiveKeys
+## getActiveKeys
 ```java
 String[] getActiveKeys()
 ```
 
-#####description
+##### description
 get currently activated keys of the AC type remote. Activated keys by definition are the keys that are enabled for user to press. Activated keys are not necessary the same number of the returned from `getAllKeys`.
 
-#####input
+##### input
 + n/a 
  
-#####output
+##### output
 + currently activated keys
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|V
 
 	
-##getKeyOption
+## getKeyOption
 ```java
 BIRKeyOption getKeyOption(
 	String keyId)
 ```
 
-#####description
+##### description
 get all possible options of the specified key
 
-#####input
+##### input
 + `keyId`: the target key id
  
-#####output
+##### output
 + 'BIRKeyOption' describing the key options and all other information.
 
-#####remark
+##### remark
 * `BIRKeyOption` has the following public members
 
 | member | type | description
@@ -230,27 +230,27 @@ get all possible options of the specified key
 | `options` | String[] | option id list
 | `enable` | boolean | true if this is key currently enabled(activated), false otherwise
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|V
 
 
-##getGuiFeature
+## getGuiFeature
 ```java
 BIRGUIFeature getGuiFeature()
 ```
 
-#####description
+##### description
 get the GUI features of this remote. These features are for helping the GUI implementation for AC type remote.
 
-#####input
+##### input
 + n/a
  
-#####output
+##### output
 + 'BIRGUIFeature' describing the GUI features
 
-#####remark
+##### remark
 * `BIRGUIFeature ` has the following public members
 
 | member | type | description
@@ -261,31 +261,31 @@ get the GUI features of this remote. These features are for helping the GUI impl
 | `timerCountDown` | boolean | <ul><li>true - timer is count down type</li><li>false - timer is not count down type</li></ul>
 | `timerClock` | boolean | <ul><li>true - timer is clock type</li><li>false - timer is not clock type</li></ul>
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|
 
-##getTimerKeys
+## getTimerKeys
 ```java
 String[] getTimerKeys()
 ```
 
-#####description
+##### description
 get timer key(s) of this remote
 
-#####input
+##### input
 + n/a 
  
-#####output
+##### output
 + timer key id list
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|
 
-##setOffTime
+## setOffTime
 ```java
 void setOffTime( 
 	int hour, 
@@ -293,23 +293,23 @@ void setOffTime(
 	int sec)
 ```
 
-#####description
+##### description
 set the off timer
 
-#####input
+##### input
 + `hour`: hour of the off timer
 + `minute`: minute of the off timer
 + `sec`: second of the off timer
  
-#####output
+##### output
 + n/a
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|
 
-##setOnTime
+## setOnTime
 ```java
 void setOnTime(
 	int hour, 
@@ -317,58 +317,58 @@ void setOnTime(
 	int sec)
 ```
 
-#####description
+##### description
 set the on timer
 
-#####input
+##### input
 + `hour`: hour of the on timer
 + `minute`: minute of the on timer
 + `sec`: second of the on timer
  
-#####output
+##### output
 + n/a
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|
 
 
-##getACStoreDatas
+## getACStoreDatas
 ```java
 ACStoreDataItem[] getACStoreDatas()
 ```
 
-#####description
+##### description
 get the internal states of all the keys of the remote. The returned `ACStoreDataItem` array can be saved in storage, and call `restoreACStoreDatas` to restore the states of the remote. 
 
-#####input
+##### input
 + n/a
  
-#####output
+##### output
 + `ACStoreDataItem[]` containing all key states of the remote.
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|V
 
-##restoreACStoreDatas
+## restoreACStoreDatas
 ```java
 boolean restoreACStoreDatas(
 	ACStoreDataItem[] storeDatas)
 ```
 
-#####description
+##### description
 restore the remote states by passing the `ACStoreDataItem[]` got from `getACStoreDatas`. 
 
-#####input
+##### input
 + `storeDatas`: previously saved `ACStoreDataItem[]` data.
  
-#####output
+##### output
 + true if succeeded, false otherwise.
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|V
