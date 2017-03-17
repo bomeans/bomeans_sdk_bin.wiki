@@ -1,95 +1,95 @@
 #BIRTVPicker (interface)
 This interface is for the manipulating the remote picking process by using presenting test buttons for user to try and get the feedback from the user according to the target appliance's reaction. 
 
-This picker inatnce is created by calling [IRKit.createSmartPicker](IRKit_create#createsmartpicker).
+This picker instance is created by calling [IRKit.createSmartPicker](IRKit_create#createsmartpicker).
 
-##begin 
+## begin 
 ```java
 String begin()
 ```
 
-#####description
+##### description
 start the picking process
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * key id which is the first key to be presented to the user for testing.
 
-#####remark
+##### remark
 * calling this method will reset the internal states of the smart picker therefore restart the picking process. 
 
 
-##getNextKey 
+## getNextKey 
 ```java
 String getNextKey()
 ```
 
-#####description
+##### description
 get next key id for presenting to the user
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * key id which is to be presented to the user for testing.
 
-#####remark
+##### remark
 * n/a
 
-##transmitIR 
+## transmitIR 
 ```java
 int transmitIR()
 ```
 
-#####description
+##### description
 send the IR data of the current key
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * ConstValue.BIROK(0) if succeeded, or error code if failed.
 
-#####remark
+##### remark
 * n/a
 
-##keyResult 
+## keyResult 
 ```java
 int keyResult(
 	boolean isWork)
 ```
 
-#####description
+##### description
 get the user feedback.
 
-#####input
+##### input
 * `isWork`: true if the target appliance reacts to the IR data sent by calling `transmitIR`, false otherwise.
 
-#####output
+##### output
 * `ConstValue.BIR_PNext` - picking process is not yet completed, need to do the next test by calling `getNextKey`.
 * `ConstValue.BIR_PFind` - picking process is done. One or more of the remotes are matched. Call `keyResult` to get the matched remote id list.
 * `ConstValue.BIR_PFail` - failed to find the matched remote. Most likely the suitable remote does not exist in the database.
 
-#####remark
+##### remark
 * n/a
 
-##getPickerResult 
+## getPickerResult 
 ```java
 RemoteUID[] getPickerResult()
 ```
 
-#####description
+##### description
 get the matched remote list
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * `RemoteUID` array which is the matched remote list. You can use these information to create the matched remote(s) by calling [IRKit.createRemote](IRKit_create#createremote).
 
-#####remark
+##### remark
 * `RemoteUID` has the following public member:
 
 | member | type | description
