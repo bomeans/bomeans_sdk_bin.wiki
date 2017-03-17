@@ -1,60 +1,60 @@
 
-#Initialization
+# Initialization
 
-##setup
+## setup
 ```
 void setup(
 	String apiKey,
 	Context context)
 ```
 
-#####description
+##### description
 + Initialize the SDK
 
-#####input
+##### input
 + ```apiKey```: api key applied from Bomeans Design
 + ```context```: application context
 
-#####output
+##### output
 + n/a
 
-#####remark
+##### remark
 + Must be called first for the SDK to work properly
 
 
-##setUseChineseServer
+## setUseChineseServer
 ```
 void setUseChineseServer(
 	Boolean cn)
 ```
 
-#####description
+##### description
 + Switch to China server
 
-#####input
+##### input
 + ```cn```: true to switch to China server, false to switch to international server
 
-#####output
+##### output
 + n/a
 
-#####remark
+##### remark
 + If not called, the default server is the international one.
 
-##setIRHW
+## setIRHW
 ```
 void setIRHW(
 	BIRIRBlaster yourHW)
 ```
 
-#####description
+##### description
 + Assign a user-defined class instance which processing all the in/out traffic between the SDK and the underlying IR blaster hardware.
 
-#####input
+##### input
 + ```yourHW```: user-defined class instance which implements the [BIRIRBlaster](BIRIRBlaster) interface
 
-#####output
+##### output
 + n/a
 
-#####remark
+##### remark
 + If not called, the default IR data will be routed to the WiFi interface in the form of Bomeans-defined package and protocol. All users with customized hardware should provide this instance to the SDK.
 
