@@ -1,24 +1,24 @@
 
-#Getting IR Database Information
+# Getting IR Database Information
 
-##webGetTypeList
+## webGetTypeList
 ```objective-c
 -(NSArray*) webGetTypeList : (NSString*)language 
 	getNew : (BOOL) newData
 ``` 
 
-#####description
+##### description
 + get the supported appliance category (type) list.
 
-#####input
+##### input
 + `language`: language(location) code such as "cn", "tw", "en", etc.
 + `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any.
 
 
-#####output
+##### output
 + `BIRTypeItem` array if succeeded, or nil if failed 
 
-#####remark
+##### remark
 + `BIRTypeItem ` has the following public members:
 
 | member | type | description
@@ -28,7 +28,7 @@
 | `name` | NSString* | English name of this type
 
 
-##webGetBrandList
+## webGetBrandList
 ```objective-c
 -(NSArray*) webGetBrandList : (NSString*)typeId 
 	start : (int)start
@@ -38,10 +38,10 @@
 	getNew : (BOOL) newData
 ```
 
-#####description
+##### description
 + get the supported brand list of the specified type.
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `start`: start index of the brand list
 + `number`: number of brand entries to be returned
@@ -49,10 +49,10 @@
 + `brandName`: brand name keyword to filter the returned list. Can be null to get the whole list. 
 + `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any.
 
-#####output
+##### output
 + `BIRBrandItem` array if succeeded, or nil of failed 
 
-#####remark
+##### remark
 + `BIRBrandItem` has the following public members:
 
 | member | type | description
@@ -62,7 +62,7 @@
 | `name` | NSString* | English name of this brand
 
 
-##webGetTopBrandList
+## webGetTopBrandList
 ```objective-c
 -(NSArray*) webGetTopBrandList : (NSString*)typeId 
 	start : (int)start
@@ -71,42 +71,42 @@
 	getNew : (BOOL)newData
 ```
 
-#####description
+##### description
 + get the brand list of the specified type, sorted by the popularity ranking.
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `start`: start index of the brand list
 + `number`: number of brand entries to be returned
 + `lang`: language code such as "cn", "tw", etc.
 + `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any.
 
-#####output
+##### output
 + `BIRBrandItem` array if succeeded, or nil of failed 
 
-#####remark
+##### remark
 + See `webGetBrandList` for the `BIRBrandItem` information.
 
 
-##webGetRemoteModelList
+## webGetRemoteModelList
 ```objective-c
 -(NSArray*) webGetRemoteModelList : (NSString*)typeId 
 	andBrand : (NSString*)brandId
 	getNew : (BOOL)newData
 ```
 
-#####description
+##### description
 + get the remote id list of the specified type and brand
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
 + `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any.
 
-#####output
+##### output
 + `BIRModelItem` array if succeeded, or nil if failed 
 
-#####remark
+##### remark
 + `BIRModelItem ` has the following members:
 
 | member | type | description
@@ -116,25 +116,25 @@
 | `country` | NSString* | country (location) code such as "cn", "tw", "en", etc.
 | `releaseTime` | NSString* | date this remote been added to the database.
 
-##webGetKeyName
+## webGetKeyName
 ```objective-c
 -(NSArray*) webGetKeyName : (NSString*)typeId 
 	language : (NSString*)lang 
 	getNew : (BOOL) newData
 ```
 
-#####description
+##### description
 + get the key(button) list of the specified type
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `lang`: language code such as "tw", "cn", "en", etc.
 + `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 
-#####output
+##### output
 + `BIRKeyName` array if succeeded, or nil if failed 
 
-#####remark
+##### remark
 + `BIRKeyName` has the following members:
 
 | member | type | description
@@ -144,40 +144,40 @@
 | `name` | NSString* | localized name of the key
 
 
-##webGetSmartPickerKeyList
+## webGetSmartPickerKeyList
 ```objective-c
 -(NSArray*) webGetSmartPickerKeyList : (NSString*)typeId 
 	getNew : (BOOL)newData
 ```
 
-#####description
+##### description
 + get the key(button) list of the specified type
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `getNew`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 
-#####output
+##### output
 + NSString array which is the key id list. 
 
 
-##webVSearch
+## webVSearch
 ```objective-c
 -(BIRVoiceSearchResultItem*) webVSearch : (NSString*)voiceCommand 
 	language : (NSString*)lang
 ```
 
-#####description
+##### description
 + search the remote by giving a search string containing the information such as type name, brand name, and/or key name.
 
-#####input
+##### input
 + `voiceCommand`: type id which can be retrieved from `webGetTypeList`
 + `lang`: language code such as "tw", "cn", "en", etc.
 
-#####output
+##### output
 + `BIRVoiceSearchResultItem` instance which is the match result on the input string 
 
-#####remark
+##### remark
 + `BIRVoiceSearchResultItem` has the following members:
 
 | member | type | description
@@ -205,7 +205,7 @@ where `KeyItem` has the following public members:
 
 
 
-##example
+## example
 ```objective-c
 BomeansIRKit *kit=[[BomeansIRKit alloc]initWithKey:@”yourKey”];
 
