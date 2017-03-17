@@ -1,21 +1,21 @@
 
-#BIRReaderFormatMatchCallback (protocol)
+# BIRReaderFormatMatchCallback (protocol)
 
-##onFormatMatchSucceeded
+## onFormatMatchSucceeded
 ```objective-c
 -(void) onFormatMatchSucceeded : (BIRReaderMatchResult*) formatMatchResult
 ```
 
-#####description
+##### description
 + Invoked if the learned IR data matches one of the known IR format.
 
-#####input
+##### input
 + `formatMatchResult`: matched IR format
 
-#####output
+##### output
 + n/a
 
-#####remark
+##### remark
 + This funciton is mostly for debugging purpose.
 + `BIRReaderMatchResult` has the following public members:
 
@@ -26,50 +26,50 @@
 | keyCode | int64_t | key code
 
 
-##onFormatMatchFailed
+## onFormatMatchFailed
 ```objective-c
 -(void) onFormatMatchFailed : (int) errorCode
 ```
 
-#####description
+##### description
 + Invoked if there is no match for the learned result.
 
-#####input
+##### input
 + `errorCode`: predefined error code that describes the reason why the match failed.
 
-#####output
+##### output
 + n/a
 
-#####remark
+##### remark
 + This function is mostly for debugging purpose.
 
-##onLearningDataReceived
+## onLearningDataReceived
 ```objective-c
 -(void) onLearningDataReceived : (NSData*) learningData
 ```
 
-#####description
+##### description
 + Invoked when the learning data is received.
 
-#####input
+##### input
 + `learningData`: the learned IR signal data. This data can be stored and re-transmit by calling `sendLearningData`
 
 
-#####output
+##### output
 + n/a
 
 
 
-##onLearningDataFailed
+## onLearningDataFailed
 ```objective-c
 -(void) onLearningDataFailed : (int) errorCode
 ```
 
-#####description
+##### description
 + Invoked when the learning data is not received or is incorrect.
 
-#####input
+##### input
 + `errorCode`: predefined error code that describes the reason why the match failed.
 
-#####output
+##### output
 + n/a
