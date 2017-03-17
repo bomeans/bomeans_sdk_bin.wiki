@@ -1,125 +1,125 @@
-#BIRRemote (protocol)
+# BIRRemote (protocol)
 This protocol is for the controlling of the remote controller created by `createRemoteType` and `createBigCombineRemote`
 
-##getAllKeys 
+## getAllKeys 
 ```objective-c
 -(NSArray*) getAllKeys
 ```
 
-#####description
+##### description
 get all supported keys in this remote.
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * NSString array contains all the key ids.
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|V|V|V
 
 
-##transmitIR
+## transmitIR
 ```objective-c
 -(int) transmitIR : (NSString*) keyId 
 	withOption : (NSString*) option
 ```
 
-#####description
+##### description
 send the IR data of the specified key
 
-#####input
+##### input
 + `keyId`: key id of the target key(button) of the remote
 + `option`: key option id of the target key state(option). Set to nil for non-AC type of remote.
 
-#####output
+##### output
 + `BIROK` if succeeded, or error code if failed
 
-#####remark
+##### remark
 + for AC remote, option id set to nil will set the option to the next available option of the key. For temperature key (`IR_ACKEY_TEMP`), option can be set to "UP" or "DOWN" to automatically move to the next temperature up or down respectively.
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|V|V|V
 
-##setKeyOption
+## setKeyOption
 ```objective-c
 -(int) setKeyOption : (NSString*) keyId 
 	withOption : (NSString*) option
 ```
 
-#####description
+##### description
 Set the remote internal state for AC type remote
 
-#####input
+##### input
 + `keyId`: key id of the target key(button) of the remote
 + `option`: key option id of the target key state(option)
 
-#####output
+##### output
 + `BIROK` if succeeded, or error code if failed
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|V
 
-##beginTransmitIR
+## beginTransmitIR
 ```objective-c
 -(int) beginTransmitIR : (NSString*) keyId
 ```
 
-#####description
+##### description
 start sending IR data continuously (must call `endTransmitIR` to stop the data sending)
 
-#####input
+##### input
 + `keyId`: key id of the target key(button) of the remote
  
-#####output
+##### output
 + `BBIROK` if succeeded, or error code if failed
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|||
 
-##endTransmitIR
+## endTransmitIR
 ```objective-c
 void endTransmitIR()
 ```
 
-#####description
+##### description
 stop sending IR data.
 
-#####input
+##### input
 + n/a
  
-#####output
+##### output
 + n/a
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|||
 
 
-##getModuleName
+## getModuleName
 ```objective-c
 -(NSString*) getModuleName
 ```
 
-#####description
+##### description
 get the remote id. (though a bit confusing, the module name here is actually the remote id which is used for uniquely identifying the remote entry in the database.)
 
-#####input
+##### input
 + n/a
  
-#####output
+##### output
 + remote id
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V||V|
@@ -130,96 +130,96 @@ get the remote id. (though a bit confusing, the module name here is actually the
 -(NSString*) getBrandName
 ```
 
-#####description
+##### description
 get the brand id for this remote
 
-#####input
+##### input
 + n/a
  
-#####output
+##### output
 + brand id
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|V|V|V
 
 
-##setRepeatCount
+## setRepeatCount
 ```objective-c
 -(void) setRepeatCount : (int)count
 ```
 
-#####description
+##### description
 set the repeat count for the IR data. The repeat count is the number of repeat frames to be sent for one `transmitIR` call. 
 
-#####input
+##### input
 + `count`: number of repeat frames
  
-#####output
+##### output
 + n/a
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|||
 
 
-##getRepeatCount
+## getRepeatCount
 ```objective-c
 -(int) getRepeatCount
 ```
 
-#####description
+##### description
 get the repeat count for the IR data for one `transmitIR` call. 
 
-#####input
+##### input
 + n/a 
  
-#####output
+##### output
 + number of repeat frames
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |V|||
 
 
-##getActiveKeys
+## getActiveKeys
 ```objective-c
 -(NSArray*) getActiveKeys
 ```
 
-#####description
+##### description
 get currently activated keys of the AC type remote. Activated keys by definition are the keys that are enabled for user to press. Activated keys are not necessary the same number of the returned from `getAllKeys`.
 
-#####input
+##### input
 + n/a 
  
-#####output
+##### output
 + NSString array containing currently activated keys
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|V
 
 	
-##getKeyOption
+## getKeyOption
 ```objective-c
 -(BIRKeyOption*) getKeyOption: (NSString*) keyId
 ```
 
-#####description
+##### description
 get all possible options of the specified key
 
-#####input
+##### input
 + `keyId`: the target key id
  
-#####output
+##### output
 + 'BIRKeyOption' describing the key options and all other information.
 
-#####remark
+##### remark
 * `BIRKeyOption` has the following public members
 
 | member | type | description
@@ -228,27 +228,27 @@ get all possible options of the specified key
 | `options` | NSMutableArray* | option id list
 | `enable` | BOOL | YES if this is key currently enabled(activated), NO otherwise
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|V
 
 
-##getGuiFeature
+## getGuiFeature
 ```objective-c
 -(BIRGUIFeature*) getGuiFeature
 ```
 
-#####description
+##### description
 get the GUI features of this remote. These features are for helping the GUI implementation for AC type remote.
 
-#####input
+##### input
 + n/a
  
-#####output
+##### output
 + 'BIRGUIFeature' describing the GUI features
 
-#####remark
+##### remark
 * `BIRGUIFeature` has the following public members
 
 | member | type | description
@@ -260,112 +260,112 @@ get the GUI features of this remote. These features are for helping the GUI impl
 | `timerClock` | BOOL | <ul><li>YES - timer is clock type</li><li>NO - timer is not clock type</li></ul>
 
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|
 
-##getTimerKeys
+## getTimerKeys
 ```objective-c
 -(NSArray*) getTimerKeys
 ```
 
-#####description
+##### description
 get timer key(s) of this remote
 
-#####input
+##### input
 + n/a 
  
-#####output
+##### output
 + timer key id list
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|
 
-##setOffTime
+## setOffTime
 ```objective-c
 -(void) setOffTimeHour : (int)h 
 	minute :(int) m  
 	second : (int) s
 ```
 
-#####description
+##### description
 set the off timer
 
-#####input
+##### input
 + `h`: hour of the off timer
 + `m`: minute of the off timer
 + `s`: second of the off timer
  
-#####output
+##### output
 + n/a
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|
 
-##setOnTime
+## setOnTime
 ```objective-c
 -(void) setOnTimeHour : (int)h 
 	minute : (int) m  
 	second : (int) s
 ```
 
-#####description
+##### description
 set the on timer
 
-#####input
+##### input
 + `h`: hour of the on timer
 + `m`: minute of the on timer
 + `s`: second of the on timer
  
-#####output
+##### output
 + n/a
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|
 
 
-##getACStoreDatas
+## getACStoreDatas
 ```objective-c
 -(NSArray*) getACStoreDatas
 ```
 
-#####description
+##### description
 get the internal states of all the keys of the remote. The returned `BIRACStoreDataItem` array can be saved in storage, and call `restoreACStoreDatas` to restore the states of the remote. 
 
-#####input
+##### input
 + n/a
  
-#####output
+##### output
 + `BIRACStoreDataItem` array containing all key states of the remote.
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|V
 
 
-##restoreACStoreDatas
+## restoreACStoreDatas
 ```objective-c
 -(BOOL) restoreACStoreDatas : (NSArray*)storeData
 ```
 
-#####description
+##### description
 restore the remote states by passing the `BIRACStoreDataItem` array got from `getACStoreDatas`. 
 
-#####input
+##### input
 + `storeDatas`: previously saved `BIRACStoreDataItem` array data.
  
-#####output
+##### output
 + YES if succeeded, NO otherwise.
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 |||V|V
