@@ -1,4 +1,4 @@
-#BIRIRBlaster (protocol)
+# BIRIRBlaster (protocol)
 This protocol acts as for bridging the data sending to or coming from the IR Blaster hardware.
 
 For the users that have their own hardware implementations, a class implements `BIRIRBlaster` interface should be provided to the SDK.
@@ -10,27 +10,27 @@ The main functions of this interface are:
 
 Once the class instance is created, you must call [setIRHW](BomeansIRKit_initialization#setirhw) to assign it to the SDK.
 
-##sendData 
+## sendData 
 ```objective-c
 -(int) sendData : (NSData*) irBlasterData
 ```
 
-#####description
+##### description
 invoked whenever the SDK has data to be transmit to the IR Blaster hardware (the MCU). It is the implementor's responsibility to relay these data bytes to the UART port of the IR Blaster.
 
-#####input
+##### input
 * `irBlasterData`: data to be sent to the IR Blaster hardware.
 
-#####output
+##### output
 * `BIROK` if succeeded, or the error code if failed.
 
 
-##setReceiveDataCallback 
+## setReceiveDataCallback 
 ```objective-c
 -(void) setReceiveDataCallback: (id<BIRReceiveDataCallback>) callback
 ```
 
-#####description
+##### description
 This is used for sending back data come from the IR Blaster to the SDK. It's the implementor's responsibility to keep this passing callback, and call `BIRReceiveDataCallback::onDataReceived` to pass the incoming data from IR Blaster to the SDK.
 
 `BIRReceiveDataCallback::onDataReceived` has the following function prototype:
@@ -38,28 +38,28 @@ This is used for sending back data come from the IR Blaster to the SDK. It's the
 -(void) onDataReceived : (NSData*) receivedDataBytes
 ```
 
-#####input
+##### input
 * `callback`: the callback function passed from the SDK for the user to send back the data come from the IR Blaster hardware. User should keep this callback in their `BIRIRBlaster` implementation for later use.
 
-#####output
+##### output
 * n/a
 
-##isConnection 
+## isConnection 
 ```objective-c
 -(int) isConnection
 ```
 
-#####description
+##### description
 to report the IR Blaster hardware connection status to the SDK.
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * `BIROK` if the connection is established, or the error code if failed.
 
 
-###Sample Implementation
+### Sample Implementation
 ```objective-c
 // file: myHW.h
 #import <Foundation/Foundation.h>
