@@ -1,94 +1,94 @@
-#BIRTVPicker (protocol)
+# BIRTVPicker (protocol)
 This protocol is for the manipulating the remote picking process by using presenting test buttons for user to try and get the feedback from the user according to the target appliance's reaction. 
 
 This picker instance is created by calling [createSmartPicker](BomeansIRKit_create#createsmartpicker).
 
-##begin 
+## begin 
 ```objective-c
 -(NSString*) begin
 ```
 
-#####description
+##### description
 start the picking process
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * key id which is the first key to be presented to the user for testing.
 
-#####remark
+##### remark
 * calling this method will reset the internal states of the smart picker therefore restart the picking process. 
 
 
-##getNextKey 
+## getNextKey 
 ```objective-c
 -(NSString*) getNextKey
 ```
 
-#####description
+##### description
 get next key id for presenting to the user
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * key id which is to be presented to the user for testing.
 
-#####remark
+##### remark
 * n/a
 
-##transmitIR 
+## transmitIR 
 ```objective-c
 -(int) transmitIR
 ```
 
-#####description
+##### description
 send the IR data of the current key
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * `BIROK` if succeeded, or error code if failed.
 
-#####remark
+##### remark
 * n/a
 
-##keyResult 
+## keyResult 
 ```objective-c
 -(int) keyResult : (BOOL) haveWork
 ```
 
-#####description
+##### description
 get the user feedback.
 
-#####input
+##### input
 * `haveWork`: YES if the target appliance reacts to the IR data sent by calling `transmitIR`, NO otherwise.
 
-#####output
+##### output
 * `BIR_PNext` - picking process is not yet completed, need to do the next test by calling `getNextKey`.
 * `BIR_PFind` - picking process is done. One or more of the remotes are matched. Call `keyResult` to get the matched remote id list.
 * `BIR_PFail` - failed to find the matched remote. Most likely the suitable remote does not exist in the database.
 
-#####remark
+##### remark
 * n/a
 
-##getPickerResult 
+## getPickerResult 
 ```objective-c
 -(NSArray*) getPickerResult
 ```
 
-#####description
+##### description
 get the matched remote list
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * `BIRRemoteUID` array which is the matched remote list. You can use these information to create the matched remote(s) by calling [createRemoteType](BomeansIRKit_create#createremotetype).
 
-#####remark
+##### remark
 * `BIRRemoteUID` has the following public member:
 
 | member | type | description
