@@ -1,7 +1,7 @@
 
-#Create Remote Controller
+# Create Remote Controller
 
-##createRemote
+## createRemote
 ```java
 AsyncTask<?,?,?> createRemote(
 	String typeId,
@@ -11,33 +11,33 @@ AsyncTask<?,?,?> createRemote(
 	IRemoteCreateCallBack userIf)
 ``` 
 
-#####description
+##### description
 + create a remote controller.
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from webGetTypeList
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
 + `modelId`: model id, or the remote id, which can be retrieved from `webGetModelList`. If null is passing, a universal remote controller will be created. (see note)
 + `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 + `userIf`: callback thats will be invoked when download is completed. The `BIRRemote` will be returned if succeeded.
 
-#####note
+##### note
 
 + A universal remote controller is a pseudo remote which is the combination of several popular remotes of a specific brand. To compare with a general single remote controller, several IR signals which corresponding to the underlying remotes are sent back to back when a button of the universal remote is activated.
 
-#####output
+##### output
 + AsyncTask if succeeded, or null if failed. 
 
-#####remark
+##### remark
 + The returned AsyncTask can be used to cancel the downloading.
 + The created remote implements [BIRRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/BIRRemote) interface.
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 | V | V (Simplified-keys) | V | V (Simplified-keys)
 
-#####example
+##### example
 ```java
 AsyncTask<?, ?, ?> task = IRKit.createRemote(typeId, brandId, remoteId, getNew, new IRemoteCreateCallBack() {
 
@@ -59,7 +59,7 @@ AsyncTask<?, ?, ?> task = IRKit.createRemote(typeId, brandId, remoteId, getNew, 
 });
 ```
 
-##createBigCombineRemote
+## createBigCombineRemote
 ```java
 AsyncTask<?,?,?> createBigCombineRemote(
 	String typeId,
@@ -68,28 +68,28 @@ AsyncTask<?,?,?> createBigCombineRemote(
 	IRemoteCreateCallBack userIf)
 ``` 
 
-#####description
+##### description
 + create a universal remote controller with all keys contained in the underlying remotes are exposed for controlling.
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from webGetTypeList
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
 + `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 + `userIf`: callback thats will be invoked when download is completed. The `BIRRemote` will be returned if succeeded.
 
-#####output
+##### output
 + AsyncTask if succeeded, or null if failed. 
 
-#####remark
+##### remark
 + The returned AsyncTask can be used to cancel the downloading.
 + The created remote implements [BIRRemote](https://github.com/bomeans/bomeans_sdk_bin/wiki/BIRRemote) interface.
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 | | V |  | 
 
-#####example
+##### example
 ```java
 AsyncTask<?, ?, ?> task = IRKit.createBigCombineRemote(typeId, brandId, getNew, new IRemoteCreateCallBack() {
 
@@ -111,7 +111,7 @@ AsyncTask<?, ?, ?> task = IRKit.createBigCombineRemote(typeId, brandId, getNew, 
 });
 ```
 
-##createSmartPicker
+## createSmartPicker
 ```java
 AsyncTask<?,?,?> createSmartPicker(
 	String typeId,
@@ -120,28 +120,28 @@ AsyncTask<?,?,?> createSmartPicker(
 	IRemoteCreateCallBack userIf)
 ``` 
 
-#####description
+##### description
 + create a smart picker instance for manipulating the interactive remote picking process.
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from webGetTypeList
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
 + `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 + `userIf`: callback thats will be invoked when download is completed. The `BIRTVPicker` will be returned if succeeded.
 
-#####output
+##### output
 + AsyncTask if succeeded, or null if failed. 
 
-#####remark
+##### remark
 + The returned AsyncTask can be used to cancel the downloading.
 + The created remote implements [BIRTVPicker](https://github.com/bomeans/bomeans_sdk_bin/wiki/BIRTVPicker) interface.
 
-#####availability
+##### availability
 | <sub>TV-like</sub> | <sub>TV-like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
 | V | |  | 
 
-#####example
+##### example
 ```java
 AsyncTask<?, ?, ?> task = IRKit.createSmartPicker(typeId, brandId, getNew, new IRemoteCreateCallBack() {
 
