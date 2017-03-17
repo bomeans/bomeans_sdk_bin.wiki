@@ -64,7 +64,7 @@ Set the remote internal state for AC type remote
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|||V|V
+| | |V|V
 
 ## beginTransmitIR
 ```objective-c
@@ -83,7 +83,7 @@ start sending IR data continuously (must call `endTransmitIR` to stop the data s
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|V|||
+|V| | |
 
 ## endTransmitIR
 ```objective-c
@@ -102,7 +102,7 @@ stop sending IR data.
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|V|||
+|V| | |
 
 
 ## getModuleName
@@ -122,7 +122,7 @@ get the remote id. (though a bit confusing, the module name here is actually the
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|V||V|
+|V| |V|
 
 
 ## getBrandName
@@ -162,7 +162,7 @@ set the repeat count for the IR data. The repeat count is the number of repeat f
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|V|||
+|V| | |
 
 
 ## getRepeatCount
@@ -182,7 +182,7 @@ get the repeat count for the IR data for one `transmitIR` call.
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|V|||
+|V| | |
 
 
 ## getActiveKeys
@@ -202,7 +202,7 @@ get currently activated keys of the AC type remote. Activated keys by definition
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|||V|V
+| | |V|V
 
 	
 ## getKeyOption
@@ -231,7 +231,7 @@ get all possible options of the specified key
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|||V|V
+| | |V|V
 
 
 ## getGuiFeature
@@ -263,7 +263,7 @@ get the GUI features of this remote. These features are for helping the GUI impl
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|||V|
+| | |V|
 
 ## getTimerKeys
 ```objective-c
@@ -282,7 +282,7 @@ get timer key(s) of this remote
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|||V|
+| | |V|
 
 ## setOffTime
 ```objective-c
@@ -305,7 +305,7 @@ set the off timer
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|||V|
+| | |V|
 
 ## setOnTime
 ```objective-c
@@ -328,7 +328,7 @@ set the on timer
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|||V|
+| | |V|
 
 
 ## getACStoreDatas
@@ -348,7 +348,7 @@ get the internal states of all the keys of the remote. The returned `BIRACStoreD
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|||V|V
+| | |V|V
 
 
 ## restoreACStoreDatas
@@ -368,5 +368,5 @@ restore the remote states by passing the `BIRACStoreDataItem` array got from `ge
 ##### availability
 | <sub>TV-like</sub> | <sub>TV-Like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
 |:---:|:---:|:---:|:---:
-|||V|V
+| | |V|V
 
