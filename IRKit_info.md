@@ -1,7 +1,7 @@
 
-#Getting IR Database Information
+# Getting IR Database Information
 
-##webGetTypeList
+## webGetTypeList
 ```
 AsyncTask<?,?,?> webGetTypeList(
 	String language, 
@@ -9,19 +9,19 @@ AsyncTask<?,?,?> webGetTypeList(
 	IWebAPICallBack userIf)
 ``` 
 
-#####description
+##### description
 + get the supported appliance category (type) list.
 
-#####input
+##### input
 + ```language```: language(location) code such as "cn", "tw", "en", etc.
 + ```newData```: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 + ```userIf```: callback thats will be invoked when download is completed. The ```TypeItem[]``` will be returned if succeeded.
 
-#####output
+##### output
 + AsyncTask if succeeded, or null if failed. 
 
-#####remark
-+ The returned AsyncTask can be used to cancel the dowloading.
+##### remark
++ The returned AsyncTask can be used to cancel the downloading.
 + `TypeItem` has the following public members:
 
 | member | type | description
@@ -30,7 +30,7 @@ AsyncTask<?,?,?> webGetTypeList(
 | `locationName` | string | localized name of this type
 | `name` | string | English name of this type
 
-#####example
+##### example
 ```
 AsyncTask<?,?,?> task = IRKit.webGetTypeList(locationCode, getNew, new IWebAPICallBack() {
 
@@ -51,7 +51,7 @@ AsyncTask<?,?,?> task = IRKit.webGetTypeList(locationCode, getNew, new IWebAPICa
 });
 ```
 
-##webGetBrandList
+## webGetBrandList
 ```
 AsyncTask<?,?,?> webGetBrandList(
 	String typeId, 
@@ -63,10 +63,10 @@ AsyncTask<?,?,?> webGetBrandList(
 	IWebAPICallBack userIf)
 ```
 
-#####description
+##### description
 + get the supported brand list of the specified type.
 
-#####input
+##### input
 + ```typeId```: type id which can be retrieved from ```webGetTypeList```
 + ```start```: start index of the brand list
 + ```number```: number of brand entries to be returned
@@ -75,10 +75,10 @@ AsyncTask<?,?,?> webGetBrandList(
 + ```newData```: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 + ```userIf```: callback thats will be invoked when download is completed. The ```BrandItem[]``` will be returned if succeeded. 
 
-#####output
+##### output
 + AsyncTask if succeeded, or null if failed. 
 
-#####remark
+##### remark
 + The returned AsyncTask can be used to cancel the dowloading.
 + `BrandItem` has the following public members:
 
@@ -88,7 +88,7 @@ AsyncTask<?,?,?> webGetBrandList(
 | `locationName` | string | localized name of this brand
 | `name` | string | English name of this brand
 
-#####example
+##### example
 ```
 AsyncTask<?, ?, ?> task = IRKit.webGetBrandList(typeId, 0, 10000, locationCode, null, getNew, new IWebAPICallBack() {
 	@Override
@@ -108,7 +108,7 @@ AsyncTask<?, ?, ?> task = IRKit.webGetBrandList(typeId, 0, 10000, locationCode, 
 });
 ```
 
-##webGetTopBrandList
+## webGetTopBrandList
 `
 AsyncTask<?,?,?> webGetTopBrandList(
 	String typeId, 
@@ -119,10 +119,10 @@ AsyncTask<?,?,?> webGetTopBrandList(
 	IWebAPICallBack userIf)
 `
 
-#####description
+##### description
 + get the brand list of the specified type, sorted by the popularity ranking.
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `start`: start index of the brand list
 + `number`: number of brand entries to be returned
@@ -130,13 +130,13 @@ AsyncTask<?,?,?> webGetTopBrandList(
 + `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 + `userIf`: callback thats will be invoked when download is completed. The `BrandItem[]` will be returned if succeeded. 
 
-#####output
+##### output
 + AsyncTask if succeeded, or null if failed. 
 
-#####remark
+##### remark
 + The returned AsyncTask can be used to cancel the dowloading.
 
-#####example
+##### example
 ```
 AsyncTask<?, ?, ?> task = IRKit.webGetTopBrandList(typeId, 0, 10000, locationCode, getNew, new IWebAPICallBack() {
 	@Override
@@ -156,7 +156,7 @@ AsyncTask<?, ?, ?> task = IRKit.webGetTopBrandList(typeId, 0, 10000, locationCod
 });
 ```
 
-##webGetRemoteModelList
+## webGetRemoteModelList
 `
 AsyncTask<?,?,?> webGetRemoteModelList(
 	String typeId,
@@ -165,19 +165,19 @@ AsyncTask<?,?,?> webGetRemoteModelList(
 	IWebAPICallBack userIf)
 `
 
-#####description
+##### description
 + get the remote id list of the specified type and brand
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
 + `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 + `userIf`: callback thats will be invoked when download is completed. The `ModelItem[]` will be returned if succeeded. 
 
-#####output
+##### output
 + AsyncTask if succeeded, or null if failed. 
 
-#####remark
+##### remark
 + The returned AsyncTask can be used to cancel the dowloading.
 + `ModelItem` has the following members:
 
@@ -189,7 +189,7 @@ AsyncTask<?,?,?> webGetRemoteModelList(
 | `releaseTime` | string | date this remote been added to the database.
 
 
-#####example
+##### example
 ```
 AsyncTask<?, ?, ?> task = IRKit.webGetRemoteModelList(typeId, brandId, new IWebAPICallBack() {
 
@@ -213,7 +213,7 @@ AsyncTask<?, ?, ?> task = IRKit.webGetRemoteModelList(typeId, brandId, new IWebA
 });
 ```
 
-##webGetKeyName
+## webGetKeyName
 `
 AsyncTask<?,?,?> webGetKeyName(
 	String typeId, 
@@ -222,19 +222,19 @@ AsyncTask<?,?,?> webGetKeyName(
 	IWebAPIallBack userIf)
 `
 
-#####description
+##### description
 + get the key(button) list of the specified type
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `language`: language code such as "tw", "cn", "en", etc.
 + `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 + `userIf`: callback thats will be invoked when download is completed. The `KeyName[]` will be returned if succeeded. 
 
-#####output
+##### output
 + AsyncTask if succeeded, or null if failed. 
 
-#####remark
+##### remark
 + The returned AsyncTask can be used to cancel the dowloading.
 + `KeyName ` has the following members:
 
@@ -244,7 +244,7 @@ AsyncTask<?,?,?> webGetKeyName(
 | `keyId` | string | key id for identofying each key(button)
 | `name` | string | localized name of the key
 
-#####example
+##### example
 ```
 AsyncTask<?, ?, ?> task = IRKit.webGetKeyName(typeId, locationCode, getNew, new IWebAPICallBack() {
 
@@ -268,7 +268,7 @@ AsyncTask<?, ?, ?> task = IRKit.webGetKeyName(typeId, locationCode, getNew, new 
 });
 ```
 
-##webGetSmartPickerKeysByType
+## webGetSmartPickerKeysByType
 `
 AsyncTask<?,?,?> webGetSmartPickerKeysByType(
 	String typeId,
@@ -276,21 +276,21 @@ AsyncTask<?,?,?> webGetSmartPickerKeysByType(
 	IWebAPICallBack userIf)
 `
 
-#####description
+##### description
 + get the key(button) list of the specified type
 
-#####input
+##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `getNew`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
 + `userIf`: callback thats will be invoked when download is completed. The `string[]` will be returned if succeeded. 
 
-#####output
+##### output
 + AsyncTask if succeeded, or null if failed. 
 
-#####remark
+##### remark
 + The returned AsyncTask can be used to cancel the dowloading.
 
-#####example
+##### example
 ```
 AsyncTask<?, ?, ?> task = IRKit.webGetSmartPickerKeysByType(typeId, getNew, new IWebAPICallBack() {
     @Override
@@ -310,7 +310,7 @@ AsyncTask<?, ?, ?> task = IRKit.webGetSmartPickerKeysByType(typeId, getNew, new 
 });
 ```
 
-##webVSearch
+## webVSearch
 `
 AsyncTask<?,?,?> webVSearch(
 	String voiceCommand,
@@ -318,18 +318,18 @@ AsyncTask<?,?,?> webVSearch(
 	IWebAPICallBack userIf)
 `
 
-#####description
+##### description
 + search the remote by giving a search string containing the information such as type name, brand name, and/or key name.
 
-#####input
+##### input
 + `voiceCommand`: type id which can be retrieved from `webGetTypeList`
 + `language`: language code such as "tw", "cn", "en", etc.
 + `userIf`: callback thats will be invoked when download is completed. The `VoiceSearchResultItem ` will be returned if succeeded. 
 
-#####output
+##### output
 + AsyncTask if succeeded, or null if failed. 
 
-#####remark
+##### remark
 + The returned AsyncTask can be used to cancel the dowloading.
 + `VoiceSearchResultItem` has the following members:
 
@@ -356,7 +356,7 @@ where `KeyItem` has the following public members:
 | `locationName` | string | localized name of this key
 | `name` | string | English name of this key
     
-#####example
+##### example
 ```
 AsyncTask<?, ?, ?> task = IRKit.webVSearch(searchString, locationCode, new IWebAPICallBack() {
 
