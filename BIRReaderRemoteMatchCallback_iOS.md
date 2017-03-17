@@ -1,21 +1,21 @@
 
-#BIRReaderRemoteMatchCallback (protocol)
+# BIRReaderRemoteMatchCallback (protocol)
 
-##onFormatMatchSucceeded
+## onFormatMatchSucceeded
 ```objective-c
 -(void) onFormatMatchSucceeded: (NSArray*) formatMatchResultList
 ```
 
-#####description
+##### description
 + Invoked if the learned IR data matches one of the known IR format.
 
-#####input
+##### input
 + `formatMatchResultList`: matched IR format array
 
-#####output
+##### output
 + n/a
 
-#####remark
+##### remark
 + This function is mostly for debugging purpose.
 + `BIRReaderMatchResult` has the following public members:
 
@@ -26,39 +26,39 @@
 | keyCode | int64_t | key code
 
 
-##onFormatMatchFailed
+## onFormatMatchFailed
 ```objective-c
 -(void) onFormatMatchFailed : (int) errorCode
 ```
 
-#####description
+##### description
 + Invoked if there is no match for the learned result.
 
-#####input
+##### input
 + `errorCode`: predefined error code that describes the reason why the match failed.
 
-#####output
+##### output
 + n/a
 
-#####remark
+##### remark
 + This function is mostly for debugging purpose.
 
 
-##onRemoteMatchSucceeded
+## onRemoteMatchSucceeded
 ```objective-c
 -(void) onRemoteMatchSucceeded : (NSArray*) remoteMatchResult
 ```
 
-#####description
+##### description
 + The matched remote controller(s) of the loaded learning data.
 
-#####input
+##### input
 + `remoteMatchResultList`: `RemoteMatchResult` list which is the list of matched remotes.
 
-#####output
+##### output
 + n/a
 
-#####remark
+##### remark
 + the matched remote controller list is the result of accumulated matching data since the last call of reset().
 + `RemoteMatchResult` has the following public members:
 
@@ -69,19 +69,19 @@
 | modelID | String | remote id of the remote
 
 
-##onRemoteMatchFailed
+## onRemoteMatchFailed
 ```objective-c
 void onRemoteMatchFailed(
 	CloudMatchErrorCode errorCode)
 ```
 
-#####description
+##### description
 + If failed to find the matched remote in the cloud database.
 
-#####input
+##### input
 + `errorCode`: predefined error code that describes the reason why the match failed.
 
-#####output
+##### output
 + n/a
 
 		
