@@ -1,7 +1,7 @@
 
 # BIRReaderRemoteMatchCallback (interface)
 
-##onFormatMatchSucceeded
+## onFormatMatchSucceeded
 ```java
 void onFormatMatchSucceeded(
 	List<ReaderMatchResult> formatMatchResultList)
