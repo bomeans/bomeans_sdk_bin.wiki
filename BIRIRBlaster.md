@@ -1,4 +1,4 @@
-#BIRIRBlaster (interface)
+# BIRIRBlaster (interface)
 This interface acts as for bridging the data sending to or coming from the IR Blaster hardware.
 
 For the users that have their own hardware implementations, a class implements `BIRIRBlaster` interface should be provided to the SDK.
@@ -10,53 +10,53 @@ The main functions of this interface are:
 
 Once the class instance is created, you must call [IRKit.setIRHW](IRKit_initialization#setirhw) to assign it to the SDK.
 
-##sendData 
+## sendData 
 ```java
 int sendData(
 	byte[] irBlasterData)
 ```
 
-#####description
+##### description
 invoked whenever the SDK has data to be transmit to the IR Blaster hardware (the MCU). It is the implementor's responsibility to relay these data bytes to the UART port of the IR Blaster.
 
-#####input
+##### input
 * `irBlasterData`: data to be sent to the IR Blaster hardware.
 
-#####output
+##### output
 * `ConstValue.BIROK` if succeeded, or the error code if failed.
 
 
-##setReceiveDataCallback 
+## setReceiveDataCallback 
 ```java
 void setReceiveDataCallback(
 	BIRReceiveDataCallback callback)
 ```
 
-#####description
+##### description
 This is used for sending back data come from the IR Blaster to the SDK. It's the implementor's responsibility to keep this passing callback, and call `BIRReceiveDataCallback::onDataReceived(byte[])` to pass the incoming data from IR Blaster to the SDK.
 
-#####input
+##### input
 * `callback`: the callback passed from the SDK for the user to send back the data come from the IR Blaster hardware.
 
-#####output
+##### output
 * n/a
 
-##isConnection 
+## isConnection 
 ```java
 int isConnection()
 ```
 
-#####description
+##### description
 to report the IR Blaster hardware connection status to the SDK.
 
-#####input
+##### input
 * n/a
 
-#####output
+##### output
 * `ConstValue.BIROK` if the connection is established, or the error code if failed.
 
 
-###Sample Implementation
+### Sample Implementation
 ```java
 public class MyIrBlaster implements BIRIRBlaster {
 	
