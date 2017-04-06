@@ -163,4 +163,38 @@ AsyncTask<?, ?, ?> task = IRKit.createSmartPicker(typeId, brandId, getNew, new I
 });
 ```
 
+## createSmartPicker
+```java
+AsyncTask<?,?,?> createSmartPicker(
+	String typeId,
+	String brandId,
+        String[] keyIdSequence,
+	boolean newData, 
+	IRemoteCreateCallBack userIf)
+``` 
+
+##### description
++ create a smart picker instance with customized key sequence for manipulating the interactive remote picking process.
+
+##### input
++ `typeId`: type id which can be retrieved from webGetTypeList
++ `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
++ `keyIdSequence`: key id array which represents the key appearing sequence in the remote picking process.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `userIf`: callback thats will be invoked when download is completed. The `BIRTVPicker` will be returned if succeeded.
+
+##### output
++ AsyncTask if succeeded, or null if failed. 
+
+##### remark
++ The returned AsyncTask can be used to cancel the downloading.
++ The created remote implements [BIRTVPicker](https://github.com/bomeans/bomeans_sdk_bin/wiki/BIRTVPicker) interface.
++ The operation process of the created smart picker is the same as those created with default key sequence.
+
+##### availability
+| <sub>TV-like</sub> | <sub>TV-like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
+|:---:|:---:|:---:|:---:
+| V | |  | 
+
+
 
