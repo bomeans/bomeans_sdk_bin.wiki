@@ -21,6 +21,7 @@
 * [createRemote](IRKit_create#createremote)
 * [createBigCombineRemote](IRKit_create#createbigcombineremote)
 * [createSmartPicker](IRKit_create#createsmartpicker)
+* [createSmartPicker (customized keys)](IRKit_create#createsmartpicker-with-customized-key-sequence)
 * interface
   * [BIRRemote](BIRRemote)
   * [BIRTVPicker](BIRTVPicker)
