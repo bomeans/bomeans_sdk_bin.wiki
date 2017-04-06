@@ -100,5 +100,29 @@ id myFullKeyRemote = [bomKit createBigCombineRemote:@"1" withBrand:@"1449" ];
 |:---:|:---:|:---:|:---:
 | V | |  | 
 
+## createSmartPicker
+```
+-(id) createSmartPicker : (NSString*)type 
+	withBrand : (NSString*)brand 
+        withKey : (NSArray*)keyArray
+	getNew:(BOOL)newData
+``` 
+
+##### description
++ create a smart picker instance for manipulating the interactive remote picking process. The appearing key sequence for the smart picker can be customized by giving `keyArray`
+
+##### input
++ `type`: type id which can be retrieved from webGetTypeList
++ `brand`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
++ `keyArray`: customize key sequences
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
+
+##### output
++ returns a pointer to the created [BIRTVPicker](BIRTVPicker_iOS) instance if succeeded, or nil if failed.
+
+##### availability
+| <sub>TV-like</sub> | <sub>TV-like Universal</sub> | <sub>AC</sub> | <sub>AC Universal</sub>
+|:---:|:---:|:---:|:---:
+| V | |  | 
 
 
