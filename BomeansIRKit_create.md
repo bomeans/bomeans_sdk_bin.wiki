@@ -100,7 +100,7 @@ id myFullKeyRemote = [bomKit createBigCombineRemote:@"1" withBrand:@"1449" ];
 |:---:|:---:|:---:|:---:
 | V | |  | 
 
-## createSmartPicker
+## createSmartPicker (with customized key sequence)
 ```
 -(id) createSmartPicker : (NSString*)type 
 	withBrand : (NSString*)brand 
