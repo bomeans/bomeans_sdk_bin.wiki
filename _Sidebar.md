@@ -54,7 +54,7 @@
 * [createRemoteType](BomeansIRKit_create#createremotetype)
 * [createBigCombineRemote](BomeansIRKit_create#createbigcombineremote)
 * [createSmartPicker](BomeansIRKit_create#createsmartpicker)
-* [createSmartPicker(customized keys)](BomeansIRKit_create#createsmartpicker-with-customized-key-sequence)
+* [createSmartPicker (customized keys)](BomeansIRKit_create#createsmartpicker-with-customized-key-sequence)
 * protocol
   * [BIRRemote](BIRRemote_iOS)
   * [BIRTVPicker](BIRTVPicker_iOS)
