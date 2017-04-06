@@ -163,7 +163,7 @@ AsyncTask<?, ?, ?> task = IRKit.createSmartPicker(typeId, brandId, getNew, new I
 });
 ```
 
-## createSmartPicker
+## createSmartPicker (with customized key sequence)
 ```java
 AsyncTask<?,?,?> createSmartPicker(
 	String typeId,
