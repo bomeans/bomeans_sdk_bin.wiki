@@ -14,7 +14,7 @@ AsyncTask<?,?,?> webGetTypeList(
 
 ##### input
 + ```language```: language(location) code such as "cn", "tw", "en", etc.
-+ ```newData```: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ ```newData```: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170623, the updated cloud data will still be pulled down even the getNew is set to false if there are updated record in cloud DB.
 + ```userIf```: callback thats will be invoked when download is completed. The ```TypeItem[]``` will be returned if succeeded.
 
 ##### output
@@ -72,7 +72,7 @@ AsyncTask<?,?,?> webGetBrandList(
 + ```number```: number of brand entries to be returned
 + ```language```: language code such as "cn", "tw", etc.
 + ```brandName```: brand name keyword to filter the returned list. Can be null to get the whole list. 
-+ ```newData```: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ ```newData```: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170623, the updated cloud data will still be pulled down even the getNew is set to false if there are updated record in cloud DB.
 + ```userIf```: callback thats will be invoked when download is completed. The ```BrandItem[]``` will be returned if succeeded. 
 
 ##### output
@@ -127,7 +127,7 @@ AsyncTask<?,?,?> webGetTopBrandList(
 + `start`: start index of the brand list
 + `number`: number of brand entries to be returned
 + `language`: language code such as "cn", "tw", etc.
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170623, the updated cloud data will still be pulled down even the getNew is set to false if there are updated record in cloud DB.
 + `userIf`: callback thats will be invoked when download is completed. The `BrandItem[]` will be returned if succeeded. 
 
 ##### output
@@ -171,7 +171,7 @@ AsyncTask<?,?,?> webGetRemoteModelList(
 ##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170623, the updated cloud data will still be pulled down even the getNew is set to false if there are updated record in cloud DB.
 + `userIf`: callback thats will be invoked when download is completed. The `ModelItem[]` will be returned if succeeded. 
 
 ##### output
@@ -228,7 +228,7 @@ AsyncTask<?,?,?> webGetKeyName(
 ##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `language`: language code such as "tw", "cn", "en", etc.
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170623, the updated cloud data will still be pulled down even the getNew is set to false if there are updated record in cloud DB.
 + `userIf`: callback thats will be invoked when download is completed. The `KeyName[]` will be returned if succeeded. 
 
 ##### output
@@ -281,7 +281,7 @@ AsyncTask<?,?,?> webGetSmartPickerKeysByType(
 
 ##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
-+ `getNew`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `getNew`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170623, the updated cloud data will still be pulled down even the getNew is set to false if there are updated record in cloud DB.
 + `userIf`: callback thats will be invoked when download is completed. The `string[]` will be returned if succeeded. 
 
 ##### output
