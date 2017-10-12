@@ -12,7 +12,7 @@
 
 ##### input
 + `language`: language(location) code such as "cn", "tw", "en", etc.
-+ `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any.
++ `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any. After v.20170628, the updated cloud data will still be pulled down even the newData is set to NO if there are updated record in cloud DB.
 
 
 ##### output
@@ -47,7 +47,7 @@
 + `number`: number of brand entries to be returned
 + `language`: language code such as "cn", "tw", etc.
 + `brandName`: brand name keyword to filter the returned list. Can be null to get the whole list. 
-+ `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any.
++ `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any. After v.20170628, the updated cloud data will still be pulled down even the newData is set to NO if there are updated record in cloud DB.
 
 ##### output
 + `BIRBrandItem` array if succeeded, or nil of failed 
@@ -79,7 +79,7 @@
 + `start`: start index of the brand list
 + `number`: number of brand entries to be returned
 + `lang`: language code such as "cn", "tw", etc.
-+ `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any.
++ `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any. After v.20170628, the updated cloud data will still be pulled down even the newData is set to NO if there are updated record in cloud DB.
 
 ##### output
 + `BIRBrandItem` array if succeeded, or nil of failed 
@@ -101,7 +101,7 @@
 ##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
-+ `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any.
++ `newData`: YES to pull the data from cloud, NO to read the previous downloaded data (cached data) first if any. After v.20170628, the updated cloud data will still be pulled down even the newData is set to NO if there are updated record in cloud DB.
 
 ##### output
 + `BIRModelItem` array if succeeded, or nil if failed 
@@ -129,7 +129,7 @@
 ##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
 + `lang`: language code such as "tw", "cn", "en", etc.
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170628, the updated cloud data will still be pulled down even the newData is set to NO if there are updated record in cloud DB.
 
 ##### output
 + `BIRKeyName` array if succeeded, or nil if failed 
@@ -155,7 +155,7 @@
 
 ##### input
 + `typeId`: type id which can be retrieved from `webGetTypeList`
-+ `getNew`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `getNew`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170628, the updated cloud data will still be pulled down even the newData is set to NO if there are updated record in cloud DB.
 
 ##### output
 + NSString array which is the key id list. 
