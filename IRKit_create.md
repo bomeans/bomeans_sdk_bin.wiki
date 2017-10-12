@@ -18,7 +18,7 @@ AsyncTask<?,?,?> createRemote(
 + `typeId`: type id which can be retrieved from webGetTypeList
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
 + `modelId`: model id, or the remote id, which can be retrieved from `webGetModelList`. If null is passing, a universal remote controller will be created. (see note)
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170623, the updated cloud data will still be pulled down even the getNew is set to false if there are updated record in cloud DB.
 + `userIf`: callback thats will be invoked when download is completed. The `BIRRemote` will be returned if succeeded.
 
 ##### note
@@ -74,7 +74,7 @@ AsyncTask<?,?,?> createBigCombineRemote(
 ##### input
 + `typeId`: type id which can be retrieved from webGetTypeList
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170623, the updated cloud data will still be pulled down even the getNew is set to false if there are updated record in cloud DB.
 + `userIf`: callback thats will be invoked when download is completed. The `BIRRemote` will be returned if succeeded.
 
 ##### output
@@ -126,7 +126,7 @@ AsyncTask<?,?,?> createSmartPicker(
 ##### input
 + `typeId`: type id which can be retrieved from webGetTypeList
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170623, the updated cloud data will still be pulled down even the getNew is set to false if there are updated record in cloud DB.
 + `userIf`: callback thats will be invoked when download is completed. The `BIRTVPicker` will be returned if succeeded.
 
 ##### output
@@ -180,7 +180,7 @@ AsyncTask<?,?,?> createSmartPicker(
 + `typeId`: type id which can be retrieved from webGetTypeList
 + `brandId`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
 + `keyIdSequence`: key id array which represents the key appearing sequence in the remote picking process.
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170623, the updated cloud data will still be pulled down even the getNew is set to false if there are updated record in cloud DB.
 + `userIf`: callback thats will be invoked when download is completed. The `BIRTVPicker` will be returned if succeeded.
 
 ##### output
