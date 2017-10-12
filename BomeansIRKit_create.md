@@ -16,7 +16,7 @@
 + `type`: type id which can be retrieved from webGetTypeList
 + `brand`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
 + `model`: model id, or the remote id, which can be retrieved from `webGetModelList`. If nil is passing, a universal remote controller will be created. (see note)
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170628, the updated cloud data will still be pulled down even the newData is set to NO if there are updated record in cloud DB.
 
 ##### note
 
@@ -61,7 +61,7 @@ id myAC = [bomKit createRemoteType:@"2" withBrand:@"1449" andModel:nil];
 ##### input
 + `type`: type id which can be retrieved from webGetTypeList
 + `brand`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170628, the updated cloud data will still be pulled down even the newData is set to NO if there are updated record in cloud DB.
 
 ##### output
 + returns a pointer to the created [BIRRemote](BIRRemote_iOS) instance if succeeded, or nil if failed.
@@ -90,7 +90,7 @@ id myFullKeyRemote = [bomKit createBigCombineRemote:@"1" withBrand:@"1449" ];
 ##### input
 + `type`: type id which can be retrieved from webGetTypeList
 + `brand`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170628, the updated cloud data will still be pulled down even the newData is set to NO if there are updated record in cloud DB.
 
 ##### output
 + returns a pointer to the created [BIRTVPicker](BIRTVPicker_iOS) instance if succeeded, or nil if failed.
@@ -115,7 +115,7 @@ id myFullKeyRemote = [bomKit createBigCombineRemote:@"1" withBrand:@"1449" ];
 + `type`: type id which can be retrieved from webGetTypeList
 + `brand`: brand id which can be retrieved from `webGetBrandList` or `webGetTopBrandList`
 + `keyArray`: customize key sequences
-+ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any.
++ `newData`: true to pull the data from cloud, false to read the previous downloaded data (cached data) first if any. After v.20170628, the updated cloud data will still be pulled down even the newData is set to NO if there are updated record in cloud DB.
 
 ##### output
 + returns a pointer to the created [BIRTVPicker](BIRTVPicker_iOS) instance if succeeded, or nil if failed.
