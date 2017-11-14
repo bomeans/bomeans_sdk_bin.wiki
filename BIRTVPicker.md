@@ -1,4 +1,4 @@
-#BIRTVPicker (interface)
+# BIRTVPicker (interface)
 This interface is for the manipulating the remote picking process by using presenting test buttons for user to try and get the feedback from the user according to the target appliance's reaction. 
 
 This picker instance is created by calling [IRKit.createSmartPicker](IRKit_create#createsmartpicker).
