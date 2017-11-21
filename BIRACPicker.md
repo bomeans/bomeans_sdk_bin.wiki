@@ -1,4 +1,4 @@
-#BIRACPicker (interface)
+# BIRACPicker (interface)
 This interface is for the manipulating the AC-like remote picking process by using presenting test buttons for user to try and get the feedback from the user according to the target appliance's reaction. 
 
 This picker instance is created by calling [IRKit.createAcSmartPicker](IRKit_create#createacsmartpicker).

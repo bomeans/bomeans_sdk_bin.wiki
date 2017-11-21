@@ -39,7 +39,12 @@ AsyncTask<?,?,?> createRemote(
 
 ##### example
 ```java
-AsyncTask<?, ?, ?> task = IRKit.createRemote(typeId, brandId, remoteId, getNew, new IRemoteCreateCallBack() {
+AsyncTask<?, ?, ?> task = IRKit.createRemote(
+	typeId, 
+	brandId, 
+	remoteId, 
+	getNew, 
+	new IRemoteCreateCallBack() {
 
 	@Override
 	public void onCreateResult(Object remote, int result) {
@@ -91,7 +96,11 @@ AsyncTask<?,?,?> createBigCombineRemote(
 
 ##### example
 ```java
-AsyncTask<?, ?, ?> task = IRKit.createBigCombineRemote(typeId, brandId, getNew, new IRemoteCreateCallBack() {
+AsyncTask<?, ?, ?> task = IRKit.createBigCombineRemote(
+	typeId, 
+	brandId, 
+	getNew, 
+	new IRemoteCreateCallBack() {
 
 	@Override
 	public void onCreateResult(Object remote, int result) {
@@ -143,7 +152,11 @@ AsyncTask<?,?,?> createSmartPicker(
 
 ##### example
 ```java
-AsyncTask<?, ?, ?> task = IRKit.createSmartPicker(typeId, brandId, getNew, new IRemoteCreateCallBack() {
+AsyncTask<?, ?, ?> task = IRKit.createSmartPicker(
+	typeId, 
+	brandId, 
+	getNew, 
+	new IRemoteCreateCallBack() {
 
 	@Override
 	public void onCreateResult(Object remote, int result) {
@@ -230,7 +243,11 @@ AsyncTask<?,?,?> createAcSmartPicker(
 ```java
 private BIRACPicker mAcPicker;
 
-AsyncTask<?, ?, ?> task = IRKit.createAcSmartPicker(typeId, brandId, getNew, new IRemoteACCreateCallBack() {
+AsyncTask<?, ?, ?> task = IRKit.createAcSmartPicker(
+	typeId, 
+	brandId, 
+	getNew, 
+	new IRemoteACCreateCallBack() {
 
 	@Override
 	public void onCreateResult(BIRACPicker acPicker) {
